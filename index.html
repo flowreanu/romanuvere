@@ -238,7 +238,7 @@ function render(){
   // banda cu ultimele live-uri
   const past = (d.past || []).slice(n ? 0 : 1);
   $("pastW").hidden = !past.length;
-  $("past").innerHTML = past.map(v => `<a class="pv" href="${v.url}" target="_blank" rel="noopener"><div class="im">${v.thumb ? `<img src="${v.thumb}" alt="" loading="lazy" onerror="this.remove()">` : ""}<img class="pb" src="${P[v.platform].icon}" alt=""></div><b>${esc(v.title)}</b><small>${v.date ? ago(v.date) : ytAgo(v.ago)}${v.views ? " · " + fmt(v.views) + " vizionări" : ""}</small></a>`).join("");
+  $("past").innerHTML = past.map(v => `<a class="pv" href="${v.url}" target="_blank" rel="noopener"><div class="im">${v.thumb ? `<img src="${v.thumb}" alt="" loading="lazy" onerror="this.remove()">` : ""}<img class="pb" src="${P[v.platform].icon}" alt=""></div><b>${esc(v.title)}</b><small>${v.date ? ago(v.date) : ytAgo(v.ago)}${v.views ? " · " + fmt(v.views) + " vizionări" : v.viewsText ? " · " + v.viewsText + " vizionări" : ""}</small></a>`).join("");
 }
 
 $("tabs").addEventListener("click", e => {

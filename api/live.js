@@ -18,6 +18,7 @@ async function get(url, opts = {}, ms = 6000) {
 }
 
 const num = (v) => (v == null || v === "" ? null : Number(String(v).replace(/[^\d]/g, "")) || null);
+const clean = (t) => t && t.replace(/![\w-]+/g, "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/\s{2,}/g, " ").replace(/[\s\-–|]+$/, "").trim();
 const decode = (s) => s && s.replace(/\\u0026/g, "&").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\\"/g, '"');
 
 async function kick() {
@@ -29,7 +30,7 @@ async function kick() {
   return {
     live,
     url: `https://kick.com/${KICK}`,
-    title: live ? ls.session_title : null,
+    title: live ? clean(ls.session_title) : null,
     game: live ? (ls.categories?.[0]?.name || null) : null,
     viewers: live ? ls.viewer_count ?? null : null,
     thumb: live ? (ls.thumbnail?.url || ls.thumbnail?.src || null) : null,
@@ -97,22 +98,26 @@ async function kickPast() {
   const arr = await r.json();
   return (Array.isArray(arr) ? arr : arr.data || []).slice(0, 8).map((v) => ({
     platform: "kick",
-    title: v.session_title || v.title || "Live pe Kick",
+    title: clean(v.session_title || v.title) || "Live pe Kick",
     game: v.categories?.[0]?.name || null,
     date: v.created_at || v.start_time || null,
     views: v.views ?? v.video?.views ?? null,
-    thumb: v.thumbnail?.src || v.thumbnail?.url || v.thumbnail || null,
+    thumb: v.video?.uuid ? `/api/thumb?v=${v.video.uuid}` : null,
     url: v.video?.uuid ? `https://kick.com/${KICK}/videos/${v.video.uuid}` : `https://kick.com/${KICK}/videos`,
-  })).filter((v) => typeof v.thumb === "string" || v.thumb === null);
+  }));
 }
 async function ytPast() {
-  const h = await (await get(`https://www.youtube.com/channel/${YT_CHANNEL}/streams`, { headers: { cookie: "CONSENT=YES+cb; SOCS=CAI" } })).text();
+  const h = await (await get(`https://www.youtube.com/channel/${YT_CHANNEL}/streams`, { headers: { cookie: "CONSENT=YES+cb; SOCS=CAI", "accept-language": "en" } })).text();
   const out = [], seen = new Set();
-  const re = /"videoRenderer":\{"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"\}\](?:(?:(?!"videoRenderer").){0,3000}?"publishedTimeText":\{"simpleText":"([^"]*)"\})?/g;
-  let m;
-  while ((m = re.exec(h)) && out.length < 8) {
-    if (seen.has(m[1])) continue; seen.add(m[1]);
-    out.push({ platform: "youtube", title: decode(JSON.parse('"' + m[2] + '"')), ago: m[3] || null, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, url: `https://www.youtube.com/watch?v=${m[1]}` });
+  for (const part of h.split('"lockupViewModel":{').slice(1)) {
+    const id = (part.match(/i\.ytimg\.com\/vi\/([\w-]{11})\//) || part.match(/"contentId":"([\w-]{11})"/) || [])[1];
+    const t = (part.match(/"lockupMetadataViewModel":\{"title":\{"content":"((?:[^"\\]|\\.)*)"/) || [])[1];
+    if (!id || !t || seen.has(id)) continue;
+    seen.add(id);
+    const ago = (part.match(/"content":"(Streamed [^"]*)"/) || [])[1] || null;
+    const views = (part.match(/"content":"([\d.,KM]+) views"/) || [])[1] || null;
+    out.push({ platform: "youtube", title: decode(JSON.parse('"' + t + '"')), ago, viewsText: views, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, url: `https://www.youtube.com/watch?v=${id}` });
+    if (out.length >= 8) break;
   }
   return out;
 }
@@ -132,7 +137,12 @@ export default async function handler(req, res) {
   res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=120");
   res.setHeader("Access-Control-Allow-Origin", "*");
   // ultimele live-uri: alternăm Kick și YouTube ca să apară ambele
-  const past = [];
-  for (let i = 0; i < 8 && past.length < 8; i++) { if (yp[i]) past.push(yp[i]); if (kp[i]) past.push(kp[i]); }
+  const U = { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 };
+  for (const v of yp) { const m = (v.ago || "").match(/(\d+)\s*(second|minute|hour|day|week|month|year)/); v.date = m ? new Date(Date.now() - m[1] * U[m[2]] * 1000).toISOString() : null; }
+  for (const v of kp) if (v.date) v.date = new Date(v.date.replace(" ", "T") + "Z").toISOString();
+  // amestecăm Kick + YouTube după dată, dar păstrăm minim 2 din fiecare dacă există
+  const all = [...yp, ...kp].filter((v) => v.date).sort((a, b) => new Date(b.date) - new Date(a.date));
+  let past = all.slice(0, 8);
+  for (const src of [yp, kp]) { const have = past.filter((v) => v.platform === src[0]?.platform).length; if (src.length && have < 2) past = [...past.slice(0, 8 - (2 - have)), ...src.filter((v) => !past.includes(v)).slice(0, 2 - have)].sort((a, b) => new Date(b.date) - new Date(a.date)); }
   res.status(200).json({ checkedAt: new Date().toISOString(), live: liveOn.length > 0, liveOn, primary, totalViewers: total || null, platforms, past: past.slice(0, 8) });
 }
