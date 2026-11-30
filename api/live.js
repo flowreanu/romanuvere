@@ -124,13 +124,19 @@ async function ytPast() {
   return out;
 }
 
+async function ttFollowers() {
+  const h = await (await get(`https://www.tiktok.com/@${TIKTOK}`)).text();
+  const m = h.match(/"followerCount":(\d+)/);
+  return m ? Number(m[1]) : null;
+}
+
 async function safe(name, fn) {
   try { return { ok: true, ...(await fn()) }; }
   catch (e) { return { ok: false, live: false, error: String(e.message || e) }; }
 }
 
 export default async function handler(req, res) {
-  const [k, y, t, kp, yp] = await Promise.all([safe("kick", kick), safe("youtube", youtube), safe("tiktok", tiktok), kickPast().catch(() => []), ytPast().catch(() => [])]);
+  const [k, y, t, kp, yp, ttf] = await Promise.all([safe("kick", kick), safe("youtube", youtube), safe("tiktok", tiktok), kickPast().catch(() => []), ytPast().catch(() => []), ttFollowers().catch(() => null)]);
   const platforms = { youtube: y, kick: k, tiktok: t };
   const liveOn = Object.entries(platforms).filter(([, p]) => p.live).map(([n]) => n);
   const total = Object.values(platforms).reduce((s, p) => s + (p.live && p.viewers ? p.viewers : 0), 0);
@@ -146,5 +152,5 @@ export default async function handler(req, res) {
   const all = [...yp, ...kp].filter((v) => v.date).sort((a, b) => new Date(b.date) - new Date(a.date));
   let past = all.slice(0, 8);
   for (const src of [yp, kp]) { const have = past.filter((v) => v.platform === src[0]?.platform).length; if (src.length && have < 2) past = [...past.slice(0, 8 - (2 - have)), ...src.filter((v) => !past.includes(v)).slice(0, 2 - have)].sort((a, b) => new Date(b.date) - new Date(a.date)); }
-  res.status(200).json({ checkedAt: new Date().toISOString(), live: liveOn.length > 0, liveOn, primary, totalViewers: total || null, platforms, past: past.slice(0, 8) });
+  res.status(200).json({ checkedAt: new Date().toISOString(), live: liveOn.length > 0, liveOn, primary, totalViewers: total || null, platforms, past: past.slice(0, 8), tiktokFollowers: ttf });
 }
