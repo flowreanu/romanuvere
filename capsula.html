@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ROMÂNU Sticker Capsule · demo</title>
+<meta name="robots" content="noindex">
+<!--FONTS-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0b0b0d}
+body{max-width:460px;margin:0 auto;color:#fff;font-family:Inter,system-ui,sans-serif;padding:22px 14px 40px;min-height:100vh;
+ background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(230,46,30,.16),transparent 70%)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.k{font:700 12px Rajdhani;letter-spacing:.22em;color:#9a9da3}
+/* ---------- cardul capsulei ---------- */
+.cap{position:relative;border-radius:18px;background:rgba(24,26,29,.85);border:1px solid rgba(255,255,255,.1);padding:18px 16px 16px;text-align:center;overflow:hidden}
+.cap:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(230,46,30,.28),transparent 55%)}
+.cap .img{position:relative;width:150px;margin:6px auto 4px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(0,0,0,.6))}
+.cap .img img{width:100%;display:block}
+.cap .img:after{content:"";position:absolute;left:18%;top:8%;width:30%;height:40%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 60%);filter:blur(2px);animation:glint 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+@keyframes glint{50%{opacity:.4}}
+.cap h3{position:relative;font:800 19px Inter;margin-top:6px}
+.cap p{position:relative;font:500 12.5px Inter;color:#9a9ea5;margin-top:3px}
+.open{position:relative;margin-top:14px;width:100%;font:700 16px Rajdhani;letter-spacing:.14em;padding:13px 0 12px;border-radius:12px;color:#fff;
+ background:linear-gradient(180deg,#d8352a,#9e1d15);box-shadow:0 0 0 1px rgba(255,120,90,.4),0 8px 24px -6px rgba(230,46,30,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.open:hover{filter:brightness(1.1)}
+.open[disabled]{background:#1d1e22;box-shadow:inset 0 0 0 1px #2f3136;color:#9a9da3;cursor:default;filter:none}
+.odds{position:relative;display:flex;justify-content:center;gap:5px;margin-top:12px;flex-wrap:wrap}
+.odds span{font:600 10.5px 'JetBrains Mono';padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.05);border-bottom:2px solid var(--c);color:#cfd2d6}
+/* ---------- colecția ---------- */
+.col{margin-top:16px;border-radius:18px;background:rgba(24,26,29,.85);border:1px solid rgba(255,255,255,.1);padding:14px}
+.col .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.col .h b{font:700 12px 'JetBrains Mono';color:#cfd2d6}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.slot{position:relative;aspect-ratio:1;border-radius:10px;background:#111215;border-bottom:3px solid var(--c);display:grid;place-items:center;overflow:hidden}
+.slot img{width:86%;transition:transform .3s}
+.slot.no img{filter:brightness(0) opacity(.35)}
+.slot.no{border-bottom-color:#2a2c31}
+.slot:not(.no):hover img{transform:scale(1.1) rotate(-4deg)}
+.slot .n{position:absolute;right:4px;top:3px;font:700 10px 'JetBrains Mono';color:#fff;background:rgba(0,0,0,.55);padding:1px 4px;border-radius:4px}
+.dev{margin-top:14px;text-align:center;font:500 11px Inter;color:#5d6066}
+/* ---------- overlay ---------- */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(5,5,7,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.ov.on{display:flex}
+.reelbox{position:relative;width:100vw;max-width:900px;height:170px;overflow:hidden;
+ background:linear-gradient(90deg,#0a0b0d,#1a1c21 30%,#1a1c21 70%,#0a0b0d);border-top:1px solid #2c2e34;border-bottom:1px solid #2c2e34}
+.reel{position:absolute;left:0;top:15px;display:flex;gap:8px;will-change:transform}
+.it{flex:none;width:128px;height:138px;border-radius:8px;background:linear-gradient(180deg,#2a2d35,#1b1d23);border-bottom:4px solid var(--c);position:relative;display:grid;place-items:center;overflow:hidden}
+.it:before{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 30%,transparent))}
+.it img{position:relative;width:96px}
+.pin{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#ff3b2b;box-shadow:0 0 12px #ff3b2b;z-index:2}
+.pin:before,.pin:after{content:"";position:absolute;left:-7px;border:8.5px solid transparent}
+.pin:before{top:-2px;border-top-color:#ff3b2b}.pin:after{bottom:-2px;border-bottom-color:#ff3b2b}
+.skip{margin-top:22px;font:700 13px Rajdhani;letter-spacing:.16em;padding:10px 16px;border-radius:10px;background:#1d1e22;border:1px solid #33353b}
+.otitle{font:800 20px Inter;margin-bottom:18px;letter-spacing:-.01em}
+/* ---------- drop + inspect ---------- */
+.drop{display:none;flex-direction:column;align-items:center;width:100%;max-width:440px}
+.drop.on{display:flex}
+.got{font:600 14px Inter;color:#a9adb3}
+.gname{font:800 26px Inter;margin:2px 0 2px;text-align:center}
+.gname span{color:var(--rc)}
+.grar{font:700 12px Rajdhani;letter-spacing:.2em;color:var(--rc)}
+.meta{font:600 11.5px 'JetBrains Mono';color:#7d8188;margin-top:4px}
+.stage{position:relative;width:100%;height:340px;perspective:900px;display:grid;place-items:center;touch-action:none;margin-top:6px}
+.stage .burst{position:absolute;inset:-60px;pointer-events:none}
+.aura{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 45%,transparent),transparent 65%);filter:blur(10px);animation:aura 3s ease-in-out infinite}
+@keyframes aura{50%{transform:scale(1.12);opacity:.7}}
+.floor{position:absolute;left:28%;right:28%;bottom:20px;height:22px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.7),transparent 70%);filter:blur(4px)}
+.stk{position:relative;width:270px;aspect-ratio:1;transform-style:preserve-3d;will-change:transform;--px:.5;--py:.5;animation:pop .9s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes pop{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+.stk>*{position:absolute;inset:0}
+.stk img{width:100%;height:100%;object-fit:contain;transform:translateZ(4px);filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+.stk .fx,.stk .fx2,.stk .spec{-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transform:translateZ(6px)}
+.stk .spec{transform:translateZ(8px);mix-blend-mode:soft-light;background:radial-gradient(circle at calc(var(--px)*100%) calc(var(--py)*100%),rgba(255,255,255,.8),transparent 45%)}
+/* efecte pe tip */
+.e-glitter .fx{background:url(/assets/st-glitter.webp) calc(var(--px)*70px) calc(var(--py)*70px)/130px;mix-blend-mode:color-dodge;opacity:.9;animation:tw 1.5s steps(4) infinite}
+.e-glitter .fx2{background:url(/assets/st-glitter.webp) calc(var(--px)*-100px) calc(var(--py)*-100px)/95px;mix-blend-mode:screen;opacity:.5;animation:tw 2.2s steps(5) infinite reverse}
+@keyframes tw{0%{opacity:.9}25%{opacity:.45}50%{opacity:1}75%{opacity:.6}}
+.e-holo .fx{mix-blend-mode:color-dodge;opacity:.55;background:repeating-linear-gradient(calc(110deg + (var(--px) - .5)*50deg),#ff3c8e 0%,#ffbd3c 6%,#d9ff3c 12%,#3cffb4 18%,#3cc4ff 24%,#8a3cff 30%,#ff3c8e 36%);background-size:300% 300%;background-position:calc(var(--px)*100%) calc(var(--py)*100%)}
+.e-holo .fx2{background:url(/assets/st-glitter.webp) calc(var(--px)*40px) calc(var(--py)*40px)/110px;mix-blend-mode:overlay;opacity:.45}
+.e-foil .fx{mix-blend-mode:overlay;opacity:.95;background:linear-gradient(calc(100deg + (var(--px) - .5)*70deg),transparent 22%,rgba(255,255,255,.95) 40%,rgba(150,160,180,.25) 50%,rgba(255,255,255,.8) 62%,transparent 76%);background-size:260% 260%;background-position:calc(var(--px)*100%) calc(var(--py)*100%)}
+.e-foil .fx2{background:repeating-linear-gradient(calc(90deg + (var(--px) - .5)*20deg),rgba(255,255,255,.1) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.e-gold .fx{mix-blend-mode:overlay;background:linear-gradient(calc(110deg + (var(--px) - .5)*70deg),transparent 20%,rgba(255,250,220,1) 42%,rgba(255,200,60,.3) 52%,rgba(255,245,200,.95) 64%,transparent 80%);background-size:250% 250%;background-position:calc(var(--px)*100%) calc(var(--py)*100%)}
+.e-gold .fx2{background:url(/assets/st-glitter.webp) calc(var(--px)*60px) calc(var(--py)*60px)/120px;mix-blend-mode:screen;opacity:.55;animation:tw 1.4s steps(4) infinite}
+.acts{display:flex;gap:8px;margin-top:16px;width:100%}
+.acts button{flex:1;font:700 14px Rajdhani;letter-spacing:.12em;padding:12px 0 11px;border-radius:11px;background:#1d1e22;border:1px solid #33353b}
+.acts .share{background:linear-gradient(180deg,#d8352a,#9e1d15);border:0}
+.legend{font:800 13px Rajdhani;letter-spacing:.3em;color:#e4ae39;text-shadow:0 0 12px #e4ae39;margin-bottom:4px;display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#fff;color:#000;font:700 14px Rajdhani;letter-spacing:.1em;padding:10px 16px;border-radius:99px;z-index:40;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="k" style="text-align:center;margin-bottom:12px">DEMO · CAPSULA DE STICKERE</div>
+
+<section class="cap">
+ <div class="img"><img src="/assets/caps/capsule.webp" alt="Capsula ROMÂNU"></div>
+ <h3>ROMÂNU Sticker Capsule</h3>
+ <p>Deschide o capsulă la fiecare 5 minute. Colecționează-le pe toate.</p>
+ <button class="open" id="openBtn">DESCHIDE CAPSULA</button>
+ <div class="odds" id="odds"></div>
+</section>
+
+<section class="col">
+ <div class="h"><span class="k">COLECȚIA MEA</span><b id="colCount">0/5</b></div>
+ <div class="slots" id="slots"></div>
+</section>
+<div class="dev">Demo: adaugă <b>?test</b> la link ca să deschizi fără cooldown.</div>
+
+<div class="ov" id="ov">
+ <div id="reelWrap" style="display:flex;flex-direction:column;align-items:center;width:100%">
+  <div class="otitle">Deschidem capsula…</div>
+  <div class="reelbox"><div class="reel" id="reel"></div><div class="pin"></div></div>
+  <button class="skip" id="skip">SARI PESTE ANIMAȚIE</button>
+ </div>
+ <div class="drop" id="drop">
+  <div class="legend" id="legend">★ DROP RAR ★</div>
+  <div class="got">Ai primit:</div>
+  <div class="gname" id="gname"></div>
+  <div class="grar" id="grar"></div>
+  <div class="stage" id="stage"><canvas class="burst" id="burst"></canvas><div class="aura"></div><div class="floor"></div><div class="stk" id="stk"></div></div>
+  <div class="meta" id="meta"></div>
+  <div class="acts"><button class="share" id="shareBtn">SHARE</button><button id="closeBtn">ÎNCHIDE</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DROPS = [
+  { id: "paper",   name: "Standard", rar: "High Grade",        c: "#4b69ff", w: 55 },
+  { id: "glitter", name: "Glitter",  rar: "Remarkable",        c: "#8847ff", w: 24 },
+  { id: "holo",    name: "Holo",     rar: "Exotic",            c: "#d32ce6", w: 13 },
+  { id: "foil",    name: "Foil",     rar: "Extraordinary",     c: "#eb4b4b", w: 6 },
+  { id: "gold",    name: "Gold",     rar: "Contraband · Gold", c: "#e4ae39", w: 2 },
+];
+const COOLDOWN = 5 * 60 * 1000, SLOTS = 55, WIN = 46, DUR = 5500;
+const TEST = new URLSearchParams(location.search).has("test");
+const $ = id => document.getElementById(id);
+const img = id => `/assets/caps/${id}.webp`;
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+function roll() { let r = Math.random() * 100; for (const d of DROPS) { if ((r -= d.w) < 0) return d; } return DROPS[0]; }
+DROPS.forEach(d => { new Image().src = img(d.id); });
+
+// ---------- UI capsulă + colecție ----------
+$("odds").innerHTML = DROPS.map(d => `<span style="--c:${d.c}">${d.name} ${d.w}%</span>`).join("");
+function renderCol() {
+  const col = store.get("rmn_col", {});
+  $("slots").innerHTML = DROPS.map(d => `<button class="slot ${col[d.id] ? "" : "no"}" style="--c:${d.c}" data-id="${d.id}" title="RMN | ${d.name}"><img src="${img(d.id)}" alt="">${col[d.id] > 1 ? `<span class="n">×${col[d.id]}</span>` : ""}</button>`).join("");
+  $("colCount").textContent = `${DROPS.filter(d => col[d.id]).length}/${DROPS.length}`;
+}
+renderCol();
+$("slots").addEventListener("click", e => { const s = e.target.closest(".slot"); if (s && !s.classList.contains("no")) showDrop(DROPS.find(d => d.id === s.dataset.id), false); });
+function tickCooldown() {
+  const left = store.get("rmn_next", 0) - Date.now(), b = $("openBtn");
+  if (left > 0 && !TEST) { b.disabled = true; const m = Math.floor(left / 60000), s = Math.ceil(left % 60000 / 1000) % 60; b.textContent = `URMĂTOAREA CAPSULĂ ÎN ${m}:${String(s).padStart(2, "0")}`; }
+  else { b.disabled = false; b.textContent = "DESCHIDE CAPSULA"; }
+}
+tickCooldown(); setInterval(tickCooldown, 1000);
+
+// ---------- sunet de tic (Web Audio) ----------
+let ac;
+function tick(f = 1800, v = .06) {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "square"; o.frequency.value = f; g.gain.setValueAtTime(v, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + .04);
+    o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .05); } catch {}
+}
+
+// ---------- deschiderea ----------
+let win, raf, skipped;
+$("openBtn").addEventListener("click", () => {
+  if ($("openBtn").disabled) return;
+  win = roll(); skipped = false;
+  const col = store.get("rmn_col", {}); col[win.id] = (col[win.id] || 0) + 1; store.set("rmn_col", col);
+  store.set("rmn_next", Date.now() + COOLDOWN);
+  const items = Array.from({ length: SLOTS }, (_, i) => i === WIN ? win : roll());
+  const reel = $("reel");
+  reel.innerHTML = items.map(d => `<div class="it" style="--c:${d.c}"><img src="${img(d.id)}" alt=""></div>`).join("");
+  $("ov").classList.add("on"); $("reelWrap").style.display = "flex"; $("drop").classList.remove("on");
+  reel.style.transition = "none"; reel.style.transform = "translateX(0)";
+  const box = document.querySelector(".reelbox").getBoundingClientRect(), step = 136;
+  const offset = (Math.random() - .5) * 100;
+  const target = -(WIN * step + 64 - box.width / 2 + offset);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    reel.style.transition = `transform ${DUR}ms cubic-bezier(0.12, 0.85, 0.18, 1)`;
+    reel.style.transform = `translateX(${target}px)`;
+  }));
+  let lastIdx = -1;
+  const watch = () => {
+    const x = new DOMMatrix(getComputedStyle(reel).transform).m41, idx = Math.floor((-x + box.width / 2) / step);
+    if (idx !== lastIdx) { lastIdx = idx; tick(1500 + Math.random() * 300); }
+    raf = requestAnimationFrame(watch);
+  };
+  raf = requestAnimationFrame(watch);
+  clearTimeout(window._t); window._t = setTimeout(() => finish(), DUR + 250);
+  tickCooldown(); renderCol();
+});
+$("skip").addEventListener("click", () => { skipped = true; finish(); });
+function finish() {
+  cancelAnimationFrame(raf); clearTimeout(window._t);
+  if (!$("ov").classList.contains("on") || $("drop").classList.contains("on")) return;
+  tick(880, .08); setTimeout(() => tick(1320, .07), 90);
+  showDrop(win, true);
+}
+
+// ---------- drop + inspect ----------
+let cur;
+function showDrop(d, fresh) {
+  cur = d;
+  $("ov").classList.add("on"); $("reelWrap").style.display = "none"; $("drop").classList.add("on");
+  $("drop").style.setProperty("--rc", d.c);
+  $("legend").style.display = d.id === "gold" ? "block" : "none";
+  $("gname").innerHTML = `RMN <span style="color:#555">|</span> <span>${d.name}</span>`;
+  $("grar").textContent = d.rar.toUpperCase();
+  $("meta").textContent = `FLOAT ${(Math.random() * .4).toFixed(4)} · PATTERN #${1 + Math.floor(Math.random() * 999)}`;
+  const s = $("stk"); s.className = `stk e-${d.id}`; s.style.setProperty("--m", `url(${img(d.id)})`);
+  s.innerHTML = `<img src="${img(d.id)}" alt=""><div class="fx"></div><div class="fx2"></div><div class="spec"></div>`;
+  s.style.animation = "none"; void s.offsetWidth; s.style.animation = "";
+  if (fresh) burst(d);
+}
+$("closeBtn").addEventListener("click", () => $("ov").classList.remove("on"));
+
+// tilt
+const stage = $("stage"); let tx = .5, ty = .5, cx = .5, cy = .5, last = 0;
+const setT = (x, y) => { tx = Math.min(1, Math.max(0, x)); ty = Math.min(1, Math.max(0, y)); last = performance.now(); };
+stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); setT((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+addEventListener("deviceorientation", e => { if (e.gamma != null && $("drop").classList.contains("on")) setT(.5 + e.gamma / 60, .5 + (e.beta - 40) / 70); });
+(function loop(t) {
+  if (performance.now() - last > 1800) { tx = .5 + Math.sin(t / 1300) * .32; ty = .5 + Math.cos(t / 1800) * .2; }
+  cx += (tx - cx) * .1; cy += (ty - cy) * .1;
+  const s = $("stk");
+  if ($("drop").classList.contains("on")) {
+    s.style.setProperty("--px", cx); s.style.setProperty("--py", cy);
+    s.firstElementChild && (s.style.transform = `rotateY(${(cx - .5) * 44}deg) rotateX(${(.5 - cy) * 34}deg)`);
+  }
+  requestAnimationFrame(loop);
+})(0);
+
+// scântei la drop
+function burst(d) {
+  const c = $("burst"), x = c.getContext("2d"), r = c.getBoundingClientRect(), D = Math.min(devicePixelRatio || 1, 2);
+  c.width = r.width * D; c.height = r.height * D; x.setTransform(D, 0, 0, D, 0, 0);
+  const n = d.id === "gold" ? 160 : 70, ps = [];
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 2 + Math.random() * (d.id === "gold" ? 9 : 6); ps.push({ x: r.width / 2, y: r.height / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, l: 0, m: 50 + Math.random() * 40, s: 1 + Math.random() * 2.2 }); }
+  (function f() {
+    x.clearRect(0, 0, r.width, r.height); x.globalCompositeOperation = "lighter"; let alive = 0;
+    for (const p of ps) { if (p.l++ > p.m) continue; alive++; p.x += p.vx; p.y += p.vy; p.vy += .12; p.vx *= .97;
+      const a = 1 - p.l / p.m; x.fillStyle = d.c; x.globalAlpha = a; x.beginPath(); x.arc(p.x, p.y, p.s, 0, 6.283); x.fill();
+      x.fillStyle = "#fff"; x.globalAlpha = a * .7; x.beginPath(); x.arc(p.x, p.y, p.s * .45, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1; if (alive) requestAnimationFrame(f);
+  })();
+}
+
+// ---------- share: imagine generată ----------
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
+$("shareBtn").addEventListener("click", async () => {
+  const d = cur, W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const g = x.createRadialGradient(W / 2, H * .42, 50, W / 2, H * .42, 700); g.addColorStop(0, d.c + "66"); g.addColorStop(1, "#0b0b0d");
+  x.fillStyle = "#0b0b0d"; x.fillRect(0, 0, W, H); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const im = new Image(); im.src = img(d.id); await im.decode();
+  x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 40; x.shadowOffsetY = 24; x.drawImage(im, W / 2 - 360, 250, 720, 720); x.shadowColor = "transparent";
+  x.textAlign = "center"; x.fillStyle = "#a9adb3"; x.font = "600 44px Inter, sans-serif"; x.fillText("Am primit:", W / 2, 120);
+  x.fillStyle = "#fff"; x.font = "800 86px Inter, sans-serif"; x.fillText(`RMN | ${d.name}`, W / 2, 210);
+  x.fillStyle = d.c; x.font = "700 40px Rajdhani, sans-serif"; x.fillText(d.rar.toUpperCase(), W / 2, 1060);
+  x.fillStyle = "#fff"; x.font = "700 52px 'JetBrains Mono', monospace"; x.fillText("romanu.livenow.page", W / 2, 1230);
+  x.fillStyle = "#9a9da3"; x.font = "600 34px Inter, sans-serif"; x.fillText("deschide și tu o capsulă", W / 2, 1290);
+  c.toBlob(async b => {
+    const file = new File([b], `rmn-${d.id}.png`, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: `Am primit RMN | ${d.name} pe romanu.livenow.page 🔥` }); } catch {}
+    } else { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = file.name; a.click(); toast("IMAGINE SALVATĂ"); }
+  }, "image/png");
+});
+</script>
+</body>
+</html>
