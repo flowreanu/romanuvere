@@ -127,6 +127,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div class="acts"><button class="share" id="shareBtn">SHARE</button><button id="closeBtn">ÎNCHIDE</button></div>
  </div>
 </div>
+<div class="ov" id="cardOv" style="z-index:30"><img id="cardImg" alt="Cardul tău" style="max-width:100%;max-height:72vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.7)"><div class="acts" style="max-width:420px"><button class="share" id="cardShare">TRIMITE / SALVEAZĂ</button><button id="cardClose">ÎNAPOI</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -254,26 +255,68 @@ function burst(d) {
   })();
 }
 
-// ---------- share: imagine generată ----------
+// ---------- share: card frumos generat ----------
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
+const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+function rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+async function makeCard(d) {
+  await document.fonts.ready;
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const [bg, st, cap] = await Promise.all([load("/assets/bg-tall.webp"), load(img(d.id)), load("/assets/caps/capsule.webp")]);
+  // fundal: peretele lui Romanu, întunecat + aură în culoarea rarității
+  x.fillStyle = "#0b0b0d"; x.fillRect(0, 0, W, H);
+  if (bg) { const s = Math.max(W / bg.width, H / bg.height); x.globalAlpha = .55; x.drawImage(bg, (W - bg.width * s) / 2, (H - bg.height * s) / 2, bg.width * s, bg.height * s); x.globalAlpha = 1; }
+  let g = x.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 900); g.addColorStop(0, "rgba(11,11,13,.2)"); g.addColorStop(1, "rgba(11,11,13,.95)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // cartonul
+  const CX = 110, CY = 95, CW = W - 220, CH = H - 190, R = 46;
+  x.save(); x.shadowColor = d.c; x.shadowBlur = 70; rr(x, CX, CY, CW, CH, R); x.fillStyle = "#121317"; x.fill(); x.restore();
+  // ramă gradient în culoarea rarității
+  g = x.createLinearGradient(CX, CY, CX + CW, CY + CH); g.addColorStop(0, d.c); g.addColorStop(.45, "#ffffff"); g.addColorStop(.55, d.c); g.addColorStop(1, "#2a2c33");
+  rr(x, CX, CY, CW, CH, R); x.lineWidth = 7; x.strokeStyle = g; x.stroke();
+  x.save(); rr(x, CX + 3, CY + 3, CW - 6, CH - 6, R - 3); x.clip();
+  // interior: gradient + raze
+  g = x.createRadialGradient(W / 2, 560, 40, W / 2, 560, 520); g.addColorStop(0, d.c + "88"); g.addColorStop(.6, d.c + "18"); g.addColorStop(1, "rgba(0,0,0,0)");
+  x.fillStyle = g; x.fillRect(CX, CY, CW, CH);
+  x.globalAlpha = .05; x.fillStyle = "#fff";
+  for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; x.beginPath(); x.moveTo(W / 2, 560); x.arc(W / 2, 560, 700, a, a + .07); x.closePath(); x.fill(); }
+  x.globalAlpha = 1;
+  // sclipici
+  for (let i = 0; i < 70; i++) { const px = CX + Math.random() * CW, py = CY + 160 + Math.random() * 760, r = Math.random() * 2.6 + .6; x.globalAlpha = Math.random() * .7 + .2; x.fillStyle = i % 3 ? "#fff" : d.c; x.beginPath(); x.arc(px, py, r, 0, 6.283); x.fill(); }
+  x.globalAlpha = 1;
+  // antet
+  x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(CX, CY, CW, 120);
+  x.fillStyle = d.c; x.fillRect(CX, CY + 118, CW, 4);
+  x.textAlign = "left"; x.fillStyle = "#fff"; x.font = "700 40px Rajdhani, sans-serif"; x.fillText("ROMÂNU STICKER CAPSULE", CX + 50, CY + 74);
+  if (cap) x.drawImage(cap, CX + CW - 120, CY + 18, 66, 85);
+  // stickerul
+  if (st) { x.save(); x.shadowColor = "rgba(0,0,0,.65)"; x.shadowBlur = 50; x.shadowOffsetY = 28; x.translate(W / 2, 580); x.rotate(-.06); x.drawImage(st, -300, -300, 600, 600); x.restore(); }
+  // banda „AM PRIMIT”
+  x.textAlign = "center";
+  x.fillStyle = "#a9adb3"; x.font = "600 40px Inter, sans-serif"; x.fillText("Am primit stickerul", W / 2, 960);
+  x.fillStyle = "#fff"; x.font = "800 84px Inter, sans-serif"; x.fillText(`RMN | ${d.name}`, W / 2, 1050);
+  // pastila de raritate
+  x.font = "700 32px Rajdhani, sans-serif"; const t = d.rar.toUpperCase(), tw = x.measureText(t).width + 56;
+  rr(x, W / 2 - tw / 2, 1078, tw, 52, 26); x.fillStyle = d.c + "33"; x.fill(); x.lineWidth = 2.5; x.strokeStyle = d.c; x.stroke();
+  x.fillStyle = d.c; x.fillText(t, W / 2, 1115);
+  // subsol
+  x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(CX, CY + CH - 100, CW, 100);
+  x.font = "600 28px 'JetBrains Mono', monospace"; x.fillStyle = "#8a8d93"; x.textAlign = "left"; x.fillText($("meta").textContent, CX + 44, CY + CH - 40);
+  x.restore();
+  x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "700 44px 'JetBrains Mono', monospace"; x.fillText("romanu.livenow.page", W / 2, H - 38);
+  return new Promise(r => c.toBlob(r, "image/png"));
+}
 $("shareBtn").addEventListener("click", async () => {
-  const d = cur, W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
-  const g = x.createRadialGradient(W / 2, H * .42, 50, W / 2, H * .42, 700); g.addColorStop(0, d.c + "66"); g.addColorStop(1, "#0b0b0d");
-  x.fillStyle = "#0b0b0d"; x.fillRect(0, 0, W, H); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  const im = new Image(); im.src = img(d.id); await im.decode();
-  x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 40; x.shadowOffsetY = 24; x.drawImage(im, W / 2 - 360, 250, 720, 720); x.shadowColor = "transparent";
-  x.textAlign = "center"; x.fillStyle = "#a9adb3"; x.font = "600 44px Inter, sans-serif"; x.fillText("Am primit:", W / 2, 120);
-  x.fillStyle = "#fff"; x.font = "800 86px Inter, sans-serif"; x.fillText(`RMN | ${d.name}`, W / 2, 210);
-  x.fillStyle = d.c; x.font = "700 40px Rajdhani, sans-serif"; x.fillText(d.rar.toUpperCase(), W / 2, 1060);
-  x.fillStyle = "#fff"; x.font = "700 52px 'JetBrains Mono', monospace"; x.fillText("romanu.livenow.page", W / 2, 1230);
-  x.fillStyle = "#9a9da3"; x.font = "600 34px Inter, sans-serif"; x.fillText("deschide și tu o capsulă", W / 2, 1290);
-  c.toBlob(async b => {
-    const file = new File([b], `rmn-${d.id}.png`, { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], text: `Am primit RMN | ${d.name} pe romanu.livenow.page 🔥` }); } catch {}
-    } else { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = file.name; a.click(); toast("IMAGINE SALVATĂ"); }
-  }, "image/png");
+  const d = cur; $("shareBtn").textContent = "SE GENEREAZĂ…";
+  const b = await makeCard(d); $("shareBtn").textContent = "SHARE";
+  const url = URL.createObjectURL(b), file = new File([b], `rmn-${d.id}.png`, { type: "image/png" });
+  $("cardImg").src = url; $("cardOv").classList.add("on");
+  $("cardShare").onclick = async () => {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `Am primit RMN | ${d.name} 🔥 deschide și tu o capsulă pe romanu.livenow.page` }); } catch {} }
+    else { const a = document.createElement("a"); a.href = url; a.download = file.name; a.click(); toast("IMAGINE SALVATĂ"); }
+  };
 });
+$("cardClose").addEventListener("click", () => $("cardOv").classList.remove("on"));
+window.makeCard = makeCard;
 </script>
 </body>
 </html>
