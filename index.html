@@ -352,7 +352,10 @@ function render(){
     $("goP").style.setProperty("--pc", m.pc); $("goP").style.setProperty("--pt", m.pt);
     $("goS").href = P.kick.home; $("goS").textContent = "KICK ↗";
   }
-  if (yt.latest) $("ytLatest").textContent = yt.latest.title;
+  // tile YouTube: titlul ultimului livestream (tab-ul Live), nu ultimul video
+  const ytLive = (d.past || []).find(v => v.platform === "youtube");
+  if (ytLive) { $("ytLatest").textContent = ytLive.title; $("ytTile").href = ytLive.url; }
+  else if (yt.latest) $("ytLatest").textContent = yt.latest.title;
   if (d.tiktokFollowers) $("ttF").textContent = d.tiktokFollowers >= 1e6 ? (d.tiktokFollowers / 1e6).toFixed(1).replace(".0", "") + "M" : d.tiktokFollowers >= 1e3 ? (d.tiktokFollowers / 1e3).toFixed(1).replace(".0", "") + "K" : d.tiktokFollowers;
   // banda cu ultimele live-uri
   const past = (d.past || []).slice(n ? 0 : 1);
