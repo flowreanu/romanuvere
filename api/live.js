@@ -1,0 +1,138 @@
+// Verifică dacă Romanu e live pe Kick, YouTube și TikTok — fără chei API.
+// Rezultatul e ținut în cache-ul Vercel 60s, deci platformele primesc ~1 request/minut, oricâți vizitatori ar fi.
+
+const KICK = "romanu";
+const YT_HANDLE = "Romanu";
+const TIKTOK = "romanuvere";
+const YT_CHANNEL = "UCH0rcvcBFcmENkTnAXAroBw";
+
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const HDR = { "user-agent": UA, "accept-language": "ro-RO,ro;q=0.9,en;q=0.8" };
+
+async function get(url, opts = {}, ms = 6000) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try {
+    return await fetch(url, { ...opts, headers: { ...HDR, ...(opts.headers || {}) }, signal: ctl.signal, redirect: "follow" });
+  } finally { clearTimeout(t); }
+}
+
+const num = (v) => (v == null || v === "" ? null : Number(String(v).replace(/[^\d]/g, "")) || null);
+const decode = (s) => s && s.replace(/\\u0026/g, "&").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\\"/g, '"');
+
+async function kick() {
+  const r = await get(`https://kick.com/api/v2/channels/${KICK}`, { headers: { accept: "application/json" } });
+  if (!r.ok) throw new Error("kick http " + r.status);
+  const j = await r.json();
+  const ls = j.livestream;
+  const live = !!(ls && ls.is_live !== false);
+  return {
+    live,
+    url: `https://kick.com/${KICK}`,
+    title: live ? ls.session_title : null,
+    game: live ? (ls.categories?.[0]?.name || null) : null,
+    viewers: live ? ls.viewer_count ?? null : null,
+    thumb: live ? (ls.thumbnail?.url || ls.thumbnail?.src || null) : null,
+    startedAt: live ? ls.created_at || ls.start_time || null : null,
+    embed: `https://player.kick.com/${KICK}`,
+  };
+}
+
+async function youtube() {
+  const cookie = { cookie: "CONSENT=YES+cb; SOCS=CAI" };
+  const r = await get(`https://www.youtube.com/@${YT_HANDLE}/live`, { headers: cookie });
+  const h = await r.text();
+  const channelId = YT_CHANNEL;
+  const vid = (h.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1];
+  const live = !!vid && /"isLiveNow":\s*true/.test(h);
+  const out = { live, url: `https://www.youtube.com/@${YT_HANDLE}`, channelId, title: null, game: null, viewers: null, thumb: null, videoId: null };
+  if (live) {
+    out.videoId = vid;
+    out.url = `https://www.youtube.com/watch?v=${vid}`;
+    out.embed = `https://www.youtube.com/embed/${vid}?autoplay=1&mute=1`;
+    out.title = decode((h.match(/<meta name="title" content="([^"]*)"/) || h.match(/<meta property="og:title" content="([^"]*)"/) || [])[1]);
+    out.viewers = num((h.match(/"originalViewCount":"(\d+)"/) || [])[1]);
+    out.game = decode((h.match(/"richMetadataRenderer":\{"style":"RICH_METADATA_RENDERER_STYLE_BOX_ART".*?"title":\{"simpleText":"([^"]+)"/) || [])[1]) || null;
+    out.thumb = `https://i.ytimg.com/vi/${vid}/maxresdefault_live.jpg`;
+    out.startedAt = (h.match(/"startTimestamp":"([^"]+)"/) || [])[1] || null;
+  }
+  // ultimul video (RSS public, fără cheie)
+  if (channelId) {
+    try {
+      const x = await (await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`)).text();
+      const e = x.split("<entry>")[1];
+      if (e) {
+        const id = (e.match(/<yt:videoId>([^<]+)/) || [])[1];
+        out.latest = { id, title: decode((e.match(/<title>([^<]+)/) || [])[1]), url: `https://www.youtube.com/watch?v=${id}`, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, published: (e.match(/<published>([^<]+)/) || [])[1] };
+      }
+    } catch {}
+  }
+  return out;
+}
+
+async function tiktok() {
+  const base = { url: `https://www.tiktok.com/@${TIKTOK}/live`, title: null, game: null, viewers: null, thumb: null };
+  // 1) endpoint-ul folosit de pagina de live
+  try {
+    const r = await get(`https://www.tiktok.com/api-live/user/room/?aid=1988&app_name=tiktok_web&device_platform=web_pc&uniqueId=${TIKTOK}&sourceType=54`, { headers: { referer: `https://www.tiktok.com/@${TIKTOK}/live` } });
+    const j = await r.json();
+    const room = j?.data?.liveRoom;
+    if (room) {
+      const live = room.status === 2;
+      return { ...base, live, title: live ? room.title || null : null, viewers: live ? j.data.liveRoomStats?.userCount ?? null : null, thumb: live ? room.coverUrl || null : null, startedAt: live && room.startTime ? new Date(room.startTime * 1000).toISOString() : null, source: "api" };
+    }
+  } catch {}
+  // 2) fallback: pagina de live
+  const h = await (await get(base.url)).text();
+  const m = h.match(/"liveRoom":\{.*?"status":(\d)/) || h.match(/"status":(\d),"[^"]*?","?roomId/);
+  if (!m) throw new Error("tiktok: status negăsit");
+  return { ...base, live: m[1] === "2", viewers: num((h.match(/"userCount":(\d+)/) || [])[1]), source: "html" };
+}
+
+
+// live-uri trecute: Kick VOD-uri + YouTube /streams
+async function kickPast() {
+  const r = await get(`https://kick.com/api/v2/channels/${KICK}/videos`, { headers: { accept: "application/json" } });
+  if (!r.ok) return [];
+  const arr = await r.json();
+  return (Array.isArray(arr) ? arr : arr.data || []).slice(0, 8).map((v) => ({
+    platform: "kick",
+    title: v.session_title || v.title || "Live pe Kick",
+    game: v.categories?.[0]?.name || null,
+    date: v.created_at || v.start_time || null,
+    views: v.views ?? v.video?.views ?? null,
+    thumb: v.thumbnail?.src || v.thumbnail?.url || v.thumbnail || null,
+    url: v.video?.uuid ? `https://kick.com/${KICK}/videos/${v.video.uuid}` : `https://kick.com/${KICK}/videos`,
+  })).filter((v) => typeof v.thumb === "string" || v.thumb === null);
+}
+async function ytPast() {
+  const h = await (await get(`https://www.youtube.com/channel/${YT_CHANNEL}/streams`, { headers: { cookie: "CONSENT=YES+cb; SOCS=CAI" } })).text();
+  const out = [], seen = new Set();
+  const re = /"videoRenderer":\{"videoId":"([\w-]{11})".*?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"\}\](?:(?:(?!"videoRenderer").){0,3000}?"publishedTimeText":\{"simpleText":"([^"]*)"\})?/g;
+  let m;
+  while ((m = re.exec(h)) && out.length < 8) {
+    if (seen.has(m[1])) continue; seen.add(m[1]);
+    out.push({ platform: "youtube", title: decode(JSON.parse('"' + m[2] + '"')), ago: m[3] || null, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`, url: `https://www.youtube.com/watch?v=${m[1]}` });
+  }
+  return out;
+}
+
+async function safe(name, fn) {
+  try { return { ok: true, ...(await fn()) }; }
+  catch (e) { return { ok: false, live: false, error: String(e.message || e) }; }
+}
+
+export default async function handler(req, res) {
+  const [k, y, t, kp, yp] = await Promise.all([safe("kick", kick), safe("youtube", youtube), safe("tiktok", tiktok), kickPast().catch(() => []), ytPast().catch(() => [])]);
+  const platforms = { youtube: y, kick: k, tiktok: t };
+  const liveOn = Object.entries(platforms).filter(([, p]) => p.live).map(([n]) => n);
+  const total = Object.values(platforms).reduce((s, p) => s + (p.live && p.viewers ? p.viewers : 0), 0);
+  // ordinea de afișare: YouTube (CS2) dacă e live, apoi Kick, apoi TikTok
+  const primary = liveOn.includes("youtube") ? "youtube" : liveOn.includes("kick") ? "kick" : liveOn[0] || null;
+  res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=120");
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  // ultimele live-uri: alternăm Kick și YouTube ca să apară ambele
+  const past = [];
+  for (let i = 0; i < 8 && past.length < 8; i++) { if (yp[i]) past.push(yp[i]); if (kp[i]) past.push(kp[i]); }
+  res.status(200).json({ checkedAt: new Date().toISOString(), live: liveOn.length > 0, liveOn, primary, totalViewers: total || null, platforms, past: past.slice(0, 8) });
+}

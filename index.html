@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ROMANU · CS2 Live pe YouTube, Kick & TikTok</title>
+<meta name="description" content="Romanu — CS2 live pe YouTube, Kick și TikTok. Toate linkurile, live-ul de acum, setup și parteneri.">
+<meta property="og:title" content="ROMANU · CS2 LIVE">
+<meta property="og:description" content="Live pe YouTube, Kick și TikTok. Toate linkurile într-un loc.">
+<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="/assets/favicon.png">
+<!--FONTS-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0e10;--card:rgba(24,26,29,.8);--bd:rgba(255,255,255,.10);--red:#e62e1e;--molten:#ff4d1a;--kick:#53fc18;--yt:#ff1e1e;--dc:#5865f2;--ttc:#00f2ea;--ig:#e1306c}
+html{background:var(--bg)}
+body{max-width:460px;margin:0 auto;background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.bgimg{position:absolute;inset:0;background:url(/assets/bg.webp) center top/100% auto repeat-y;z-index:0;pointer-events:none}
+.bgimg:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,14,16,.15),rgba(13,14,16,.55) 40%,rgba(13,14,16,.82))}
+main{position:relative;z-index:2;padding:18px 14px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font:700 12px Rajdhani;letter-spacing:.1em;padding:7px 11px 6px;border-radius:99px;border:1.5px solid rgba(230,46,30,.8);background:rgba(60,8,4,.55);box-shadow:0 0 18px rgba(230,46,30,.45),inset 0 0 12px rgba(230,46,30,.25);transition:.3s}
+.pill i{width:9px;height:9px;border-radius:50%;background:#ff3b2b;box-shadow:0 0 10px #ff3b2b;animation:pulse 1.6s infinite}
+.pill.off{border-color:rgba(255,255,255,.18);background:rgba(30,32,36,.8);box-shadow:none;color:#bbb}
+.pill.off i{background:#666;box-shadow:none;animation:none}
+@keyframes pulse{50%{opacity:.35}}
+.handle{white-space:nowrap;font:700 12px Rajdhani;letter-spacing:.06em;padding:7px 11px 6px;border-radius:99px;background:rgba(30,32,36,.8);border:1px solid var(--bd)}
+.icos{display:flex;gap:6px}
+.ico{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(30,32,36,.85);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transition:transform .2s}
+.ico:active,.ico:hover{transform:scale(1.1)}
+.ico img{width:26px;height:26px;object-fit:contain}
+.hero{position:relative;height:250px;margin-top:6px}
+.hero .word{position:absolute;left:6px;top:40px;width:330px;max-width:80%;transform:rotate(-4deg);filter:drop-shadow(0 6px 14px rgba(0,0,0,.8))}
+.hero .rmn{position:absolute;right:-4px;top:120px;width:130px;transform:rotate(8deg);filter:drop-shadow(0 0 18px rgba(230,46,30,.6))}
+.hero .tag{position:absolute;left:12px;bottom:14px;font:700 13px Rajdhani;letter-spacing:.26em;color:#d6d6d6}
+.hero .tag b{color:var(--molten)}
+.mq{margin:0 -14px 14px;transform:rotate(-2deg);overflow:hidden}
+.mq img{width:100%;display:block}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b{border-radius:16px;background:var(--card);border:1px solid var(--bd);position:relative;overflow:hidden;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:block}
+/* multi-live */
+.ml{grid-column:1/3;padding:10px}
+.mlh{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 10px}
+.mlh b{font:700 14px Rajdhani;letter-spacing:.16em}
+.mlh b i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b2b;box-shadow:0 0 10px #ff3b2b;margin-right:7px;vertical-align:1px;animation:pulse 1.6s infinite}
+.mlh.off b i{background:#666;box-shadow:none;animation:none}
+.mlh span{font:700 12px 'JetBrains Mono';color:#cfd2d6}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.tab{border-radius:10px;padding:7px 7px 6px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);display:flex;gap:6px;align-items:center;position:relative;text-align:left;min-width:0;transition:.2s}
+.tab img{width:30px;height:30px;object-fit:contain;flex:none}
+.tab div{min-width:0}
+.tab b{display:block;font:700 12px Rajdhani;letter-spacing:.08em;line-height:1.1}
+.tab small{display:block;font:600 10.5px Inter;color:#a7aab0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab small i{font-style:normal;color:var(--c)}
+.tab.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 0 14px -4px var(--c)}
+.tab .d{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.tab.off{opacity:.55}.tab.off .d{background:#555;box-shadow:none}
+.tab.unk .d{background:#888;box-shadow:none}
+.screen{position:relative;height:178px;border-radius:10px;overflow:hidden;background:#111 url(/assets/thumb.webp) center/cover;display:block}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.88))}
+.game{position:absolute;left:10px;top:10px;z-index:2;font:700 11px Rajdhani;letter-spacing:.12em;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:5px;text-transform:uppercase}
+.vw{position:absolute;right:10px;top:10px;z-index:2;font:700 11px Rajdhani;letter-spacing:.1em;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:5px}
+.ttl{position:absolute;left:12px;right:12px;bottom:10px;z-index:2}
+.ttl b{font:700 19px/1.1 Rajdhani;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ttl span{font:600 12px Inter;color:#ccc}
+.gob{margin-top:10px;display:flex;gap:8px}
+.gob a{flex:1;text-align:center;font:700 15px Rajdhani;letter-spacing:.1em;padding:12px 0 11px;border-radius:10px;background:var(--pc,#333);color:var(--pt,#fff);box-shadow:0 0 18px -2px var(--pc)}
+.gob a.s{flex:none;padding:12px 14px 11px;background:rgba(255,255,255,.08);border:1px solid var(--bd);box-shadow:none;color:#fff}
+/* tiles */
+.small{padding:12px;min-height:168px}
+.small img{position:absolute;right:-22px;bottom:-22px;width:104px;transform:rotate(-8deg);transition:transform .3s}
+.small:hover img{transform:rotate(-2deg) scale(1.05)}
+.small .k{font:700 12px Rajdhani;letter-spacing:.2em;color:var(--c)}
+.small h4{font:700 26px/1 Rajdhani;margin-top:8px}
+.small p{font:500 12px Inter;color:#a7aab0;margin-top:4px;max-width:120px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.small:before{content:"";position:absolute;inset:auto -30% -40% 20%;height:80%;background:radial-gradient(circle,var(--c),transparent 65%);opacity:.28}
+.wide{grid-column:1/3;padding:14px;display:flex;align-items:center;gap:12px;min-height:110px}
+.wide img{width:76px;height:76px;object-fit:contain;flex:none}
+.wide h4{font:700 22px/1 Rajdhani}
+.wide p{font:500 12.5px Inter;color:#a7aab0;margin-top:4px}
+.btn{white-space:nowrap;flex:none;margin-left:auto;font:700 13px Rajdhani;letter-spacing:.1em;padding:10px 11px 9px;border-radius:10px;background:var(--c)}
+.btn.soon{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.25);color:#aaa}
+.cfg{grid-column:1/3;padding:16px 14px;min-height:170px}
+.cfg img.x{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:230px;opacity:.95}
+.cfg .k{font:700 12px Rajdhani;letter-spacing:.2em;color:var(--molten)}
+.cfg h4{font:700 26px/1 Rajdhani;margin-top:6px}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:10px 0 12px}
+.chip{font:600 12.5px Inter;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.copy{width:200px;font:700 14px Rajdhani;letter-spacing:.12em;text-align:center;padding:10px 0 9px;border-radius:8px;color:#111;background:linear-gradient(#e9e9e9,#9a9a9a);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(0,0,0,.4)}
+.copy[disabled]{opacity:.55;cursor:default}
+.sec{font:700 13px Rajdhani;letter-spacing:.24em;color:#9a9da3;margin:20px 4px 10px}
+.pt{padding:12px;min-height:196px;text-align:center}
+.pt img{width:150px;height:118px;object-fit:contain;margin:-4px -10px 2px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6));transition:transform .3s}
+.pt:hover img{transform:translateY(-4px) rotate(-2deg)}
+.pt h5{font:700 17px Rajdhani;letter-spacing:.06em}
+.pt p{font:500 11.5px Inter;color:#a7aab0}
+.pt .c{margin-top:8px;font:700 12px 'JetBrains Mono';padding:7px 0;border-radius:8px;border:1px dashed var(--c);color:var(--c)}
+.pastw{margin-top:12px}
+.pasth{font:700 11px Rajdhani;letter-spacing:.22em;color:#9a9da3;margin:0 2px 8px}
+.past{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -10px;padding:0 10px 4px;scrollbar-width:none}
+.past::-webkit-scrollbar{display:none}
+.pv{flex:none;width:150px;scroll-snap-align:start}
+.pv .im{position:relative;height:84px;border-radius:8px;overflow:hidden;background:#1a1c20 url(/assets/thumb.webp) center/cover}
+.pv .im img{width:100%;height:100%;object-fit:cover;display:block}
+.pv .im img.pb{position:absolute;left:5px;top:5px;width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 1px 3px #000)}
+.pv b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 11.5px/1.25 Inter;margin-top:5px}
+.pv small{font:500 10.5px Inter;color:#8a8d92}
+.foot{text-align:center;font:500 12px Inter;color:#8a8d92;padding:22px 0 28px}
+.foot a{color:#bbb}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#fff;color:#000;font:700 14px Rajdhani;letter-spacing:.1em;padding:10px 16px;border-radius:99px;z-index:9;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.skel .screen{background:#1a1c20;animation:pulse 1.2s infinite}
+</style>
+</head>
+<body>
+<div class="bgimg"></div>
+<main>
+ <div class="top">
+  <a class="pill off" id="pill" href="#live"><i></i><span id="pillTxt">SE VERIFICĂ…</span></a>
+  <div class="handle">@ROMANU</div>
+  <div class="icos">
+   <a class="ico" href="https://www.instagram.com/romanuvere/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/assets/instagram.webp" alt=""></a>
+   <a class="ico" href="https://www.youtube.com/@Romanu" target="_blank" rel="noopener" aria-label="YouTube"><img src="/assets/youtube.webp" alt=""></a>
+   <a class="ico" href="#discord" aria-label="Discord"><img src="/assets/discord.webp" alt=""></a>
+   <a class="ico" href="https://www.tiktok.com/@romanuvere" target="_blank" rel="noopener" aria-label="TikTok"><img src="/assets/tiktok.webp" alt=""></a>
+  </div>
+ </div>
+
+ <div class="hero"><img class="word" src="/assets/logo.webp" alt="ROMANU"><img class="rmn" src="/assets/rmn.webp" alt="RMN"><div class="tag">CS2 · <b>KICK</b> · YOUTUBE · TIKTOK</div></div>
+ <div class="mq"><img src="/assets/marquee.webp" alt="CS2 LIVE · CO-STREAMS · PARTENERIATE"></div>
+
+ <div class="bento">
+  <section class="b ml skel" id="live">
+   <div class="mlh off" id="mlh"><b><i></i><span id="mlTitle">SE VERIFICĂ LIVE-UL…</span></b><span id="mlTotal"></span></div>
+   <div class="tabs" id="tabs"></div>
+   <a class="screen" id="screen" target="_blank" rel="noopener" href="https://kick.com/romanu">
+    <img id="shot" alt="" hidden>
+    <div class="game" id="game" hidden></div><div class="vw" id="vw" hidden></div>
+    <div class="ttl"><b id="title">&nbsp;</b><span id="sub"></span></div>
+   </a>
+   <div class="gob"><a id="goP" target="_blank" rel="noopener" href="https://kick.com/romanu">VEZI LIVE</a><a class="s" id="goS" target="_blank" rel="noopener" href="https://www.youtube.com/@Romanu">YOUTUBE ↗</a></div>
+   <div class="pastw" id="pastW" hidden><div class="pasth">ULTIMELE LIVE-URI</div><div class="past" id="past"></div></div>
+  </section>
+
+  <a class="b small" style="--c:var(--yt)" id="ytTile" href="https://www.youtube.com/@Romanu" target="_blank" rel="noopener"><div class="k">YOUTUBE</div><h4>Ultimul<br>video</h4><p id="ytLatest">clutch-uri, VOD</p><img src="/assets/youtube.webp" alt=""></a>
+  <a class="b small" style="--c:var(--ttc)" href="https://www.tiktok.com/@romanuvere" target="_blank" rel="noopener"><div class="k">TIKTOK</div><h4>15K+</h4><p>clipuri zilnic</p><img src="/assets/tiktok.webp" alt=""></a>
+  <a class="b small" style="--c:var(--kick)" href="https://kick.com/romanu" target="_blank" rel="noopener"><div class="k">KICK</div><h4>Live<br>pe Kick</h4><p>CS2 și alte jocuri</p><img src="/assets/kick.webp" alt=""></a>
+  <a class="b small" style="--c:var(--ig)" href="https://www.instagram.com/romanuvere/" target="_blank" rel="noopener"><div class="k">INSTAGRAM</div><h4>@romanu<br>vere</h4><p>poze &amp; stories</p><img src="/assets/instagram.webp" alt=""></a>
+
+  <div class="b wide" id="discord" style="--c:var(--dc)"><img src="/assets/discord.webp" alt=""><div><h4>Discord RMN</h4><p>comunitatea RMN · 5v5 cu viewerii</p></div></div>
+
+  <div class="b cfg"><img class="x" src="/assets/crosshair.webp" alt=""><div class="k">SETUP · PRESET m0NESY</div><h4>CS2 specs<br>&amp; config</h4>
+   <div class="chips"><span class="chip">1280×960 · 4:3 Stretched</span><span class="chip">400 DPI · 2.3 sens</span></div>
+   <button class="copy" id="copyXh" data-code="CSGO-AAtxe-zWUrD-YuE8z-VeEX8-uWXTB">COPIAZĂ CROSSHAIR</button></div>
+ </div>
+
+ <div class="sec">PARTENERI</div>
+ <div class="bento">
+  <a class="b pt" style="--c:var(--molten)" href="https://hellcase.com" target="_blank" rel="noopener sponsored"><img src="/assets/hellcase.webp" alt="Hellcase"><h5>HELLCASE</h5><p>partener oficial</p><div class="c">VEZI OFERTA ↗</div></a>
+  <a class="b pt" style="--c:var(--kick)" href="https://upgrader.pro" target="_blank" rel="noopener sponsored"><img src="/assets/upgrader.webp" alt="Upgrader.pro"><h5>UPGRADER.PRO</h5><p>partener oficial</p><div class="c">VEZI OFERTA ↗</div></a>
+ </div>
+ <div class="foot">© ROMANU 2026 • Design by <a href="https://flowzera.vercel.app" target="_blank" rel="noopener">FlowZera</a></div>
+</main>
+<div class="toast" id="toast">COPIAT ✓</div>
+
+<script>
+const P = {
+  youtube:{name:"YOUTUBE", c:"#ff3b3b", icon:"/assets/youtube.webp", btn:"VEZI PE YOUTUBE", pc:"#ff1e1e", pt:"#fff", home:"https://www.youtube.com/@Romanu"},
+  kick:   {name:"KICK",    c:"#53fc18", icon:"/assets/kick.webp",    btn:"VEZI PE KICK",    pc:"#53fc18", pt:"#000", home:"https://kick.com/romanu"},
+  tiktok: {name:"TIKTOK",  c:"#00f2ea", icon:"/assets/tiktok.webp",  btn:"VEZI PE TIKTOK",  pc:"#00f2ea", pt:"#000", home:"https://www.tiktok.com/@romanuvere/live"}
+};
+const ORDER = ["youtube","kick","tiktok"];
+let data = null, sel = null, userPicked = false;
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? "" : n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1).replace(".0","") + "K" : String(n);
+function esc(t){ return String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function ago(iso){ const t = new Date(String(iso).replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? "" : "Z")); const h = Math.round((Date.now() - t)/3600000); if (isNaN(h)) return ""; if (h < 1) return "acum"; if (h < 24) return "acum " + h + "h"; const z = Math.round(h/24); return z === 1 ? "ieri" : "acum " + z + " zile"; }
+function ytAgo(t){ if(!t) return ""; const m = t.match(/(\d+)\s*(second|minute|hour|day|week|month|year)/); if(!m) return ""; const n=+m[1], u={second:["secundă","secunde"],minute:["minut","minute"],hour:["oră","ore"],day:["zi","zile"],week:["săptămână","săptămâni"],month:["lună","luni"],year:["an","ani"]}[m[2]]; if(m[2]==="day"&&n===1) return "ieri"; return "acum " + n + " " + (n===1?u[0]:u[1]); }
+function since(iso){ if(!iso) return ""; const m = Math.max(0, Math.round((Date.now() - new Date(iso))/60000)); return "live de " + (m >= 60 ? Math.floor(m/60) + "h " : "") + (m % 60) + "m"; }
+
+function render(){
+  const d = data; if(!d) return;
+  $("live").classList.remove("skel");
+  const n = d.liveOn.length;
+  // pastila de sus
+  $("pill").classList.toggle("off", !n);
+  $("pillTxt").textContent = n ? (n === 1 ? "LIVE PE " + P[d.liveOn[0]].name : "LIVE · " + n + " PLATFORME") : "OFFLINE";
+  $("mlh").classList.toggle("off", !n);
+  $("mlTitle").textContent = n ? (n === 1 ? "LIVE PE " + P[d.liveOn[0]].name : "LIVE PE " + n + " PLATFORME") : "OFFLINE ACUM";
+  $("mlTotal").textContent = n && d.totalViewers ? "👁 " + fmt(d.totalViewers) + (n > 1 ? " TOTAL" : "") : "";
+  if (!userPicked || !d.platforms[sel]?.live) sel = d.primary;
+  // tab-uri
+  $("tabs").innerHTML = ORDER.map(k => {
+    const p = d.platforms[k] || {}, m = P[k];
+    const unknown = p.ok === false;
+    const cls = k === sel ? "on" : (p.live ? "" : unknown ? "unk off" : "off");
+    const line = p.live ? `<i>${(p.game||"LIVE").replace("Counter-Strike 2","CS2").replace("Grand Theft Auto V","GTA V")}</i>${p.viewers!=null?" · "+fmt(p.viewers):""}`
+               : unknown ? "verifică ↗" : (k==="youtube" && n ? "s-a terminat" : "offline");
+    return `<button class="tab ${cls}" style="--c:${m.c}" data-k="${k}"><span class="d"></span><img src="${m.icon}" alt=""><div><b>${m.name}</b><small>${line}</small></div></button>`;
+  }).join("");
+  // ecranul principal
+  const shot = $("shot"), yt = d.platforms.youtube || {};
+  if (sel) {
+    const p = d.platforms[sel], m = P[sel];
+    const href = p.url || m.home;
+    $("screen").href = href; $("goP").href = href;
+    $("goP").textContent = m.btn; $("goP").style.setProperty("--pc", m.pc); $("goP").style.setProperty("--pt", m.pt);
+    $("title").textContent = p.title || "Romanu e live pe " + m.name.charAt(0) + m.name.slice(1).toLowerCase();
+    $("sub").textContent = since(p.startedAt);
+    $("game").hidden = !p.game; $("game").textContent = p.game || "";
+    $("vw").hidden = p.viewers == null; $("vw").textContent = "👁 " + fmt(p.viewers);
+    if (p.thumb) { shot.src = p.thumb + (p.thumb.startsWith("http") ? (p.thumb.includes("?")?"&":"?") + "t=" + Math.floor(Date.now()/60000) : ""); shot.hidden = false; } else shot.hidden = true;
+    // butonul secundar: dacă YouTube nu e live, duce la ultimul video (VOD-ul CS2)
+    if (sel !== "youtube" && yt.latest) { $("goS").href = yt.latest.url; $("goS").textContent = "VOD ↗"; }
+    else { $("goS").href = P.kick.home; $("goS").textContent = sel === "kick" ? "CHAT ↗" : "KICK ↗"; }
+  } else {
+    // offline: arată ultimul live (Kick sau YouTube), apoi ultimul video
+    const L = (d.past && d.past[0]) || (yt.latest ? {...yt.latest, platform:"youtube"} : null);
+    const m = L ? P[L.platform] : P.youtube;
+    $("title").textContent = L ? L.title : "Romanu nu e live acum";
+    $("sub").textContent = L ? "ultimul live" + (L.platform ? " pe " + m.name.charAt(0) + m.name.slice(1).toLowerCase() : "") + (L.date ? " · " + ago(L.date) : L.ago ? " · " + ytAgo(L.ago) : "") : "urmărește-l ca să prinzi următorul live";
+    $("game").hidden = !L; $("game").textContent = L && L.game ? L.game : "ULTIMUL LIVE"; $("vw").hidden = true;
+    if (L && L.thumb) { shot.src = L.thumb; shot.hidden = false; } else shot.hidden = true;
+    const href = L ? L.url : P.youtube.home;
+    $("screen").href = href; $("goP").href = href; $("goP").textContent = L ? "VEZI RELUAREA" : "YOUTUBE";
+    $("goP").style.setProperty("--pc", m.pc); $("goP").style.setProperty("--pt", m.pt);
+    $("goS").href = P.kick.home; $("goS").textContent = "KICK ↗";
+  }
+  if (yt.latest) $("ytLatest").textContent = yt.latest.title;
+  // banda cu ultimele live-uri
+  const past = (d.past || []).slice(n ? 0 : 1);
+  $("pastW").hidden = !past.length;
+  $("past").innerHTML = past.map(v => `<a class="pv" href="${v.url}" target="_blank" rel="noopener"><div class="im">${v.thumb ? `<img src="${v.thumb}" alt="" loading="lazy" onerror="this.remove()">` : ""}<img class="pb" src="${P[v.platform].icon}" alt=""></div><b>${esc(v.title)}</b><small>${v.date ? ago(v.date) : ytAgo(v.ago)}${v.views ? " · " + fmt(v.views) + " vizionări" : ""}</small></a>`).join("");
+}
+
+$("tabs").addEventListener("click", e => {
+  const t = e.target.closest(".tab"); if (!t || !data) return;
+  const k = t.dataset.k, p = data.platforms[k];
+  if (p && p.live) { sel = k; userPicked = true; render(); }
+  else window.open(P[k].home, "_blank", "noopener");
+});
+
+async function load(){
+  try {
+    const r = await fetch("/api/live", {cache:"no-store"});
+    data = await r.json(); render();
+  } catch (e) { if (!data) { data = {live:false, liveOn:[], primary:null, platforms:{youtube:{ok:false},kick:{ok:false},tiktok:{ok:false}}, past:[]}; render(); } }
+}
+load(); setInterval(load, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+
+// copiere cu un tap (crosshair / coduri promo)
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1400); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-code]");
+  if (b && b.dataset.code) { navigator.clipboard.writeText(b.dataset.code).then(() => toast("COPIAT ✓")); }
+});
+</script>
+</body>
+</html>
