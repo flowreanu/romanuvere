@@ -11,6 +11,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#0b0b0d}
+html.embed,html.embed body{background:transparent!important}
+html.embed body>.k,html.embed .cap,html.embed .col,html.embed .dev{display:none}
 body{max-width:460px;margin:0 auto;color:#fff;font-family:Inter,system-ui,sans-serif;padding:22px 14px 40px;min-height:100vh;
  background:radial-gradient(ellipse 90% 40% at 50% 0,rgba(230,46,30,.16),transparent 70%)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -139,7 +141,9 @@ const DROPS = [
   { id: "gold",    name: "Gold",     rar: "Contraband · Gold", c: "#e4ae39", w: 2 },
 ];
 const COOLDOWN = 5 * 60 * 1000, SLOTS = 55, WIN = 46, DUR = 5500;
-const TEST = new URLSearchParams(location.search).has("test");
+const Q = new URLSearchParams(location.search), TEST = Q.has("test"), EMBED = Q.has("embed");
+if (EMBED) document.documentElement.classList.add("embed");
+const closeAll = () => { if (EMBED) parent.postMessage("cg-close", "*"); };
 const $ = id => document.getElementById(id);
 const img = id => `/assets/caps/${id}.webp`;
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -222,7 +226,7 @@ function showDrop(d, fresh) {
   s.style.animation = "none"; void s.offsetWidth; s.style.animation = "";
   if (fresh) burst(d);
 }
-$("closeBtn").addEventListener("click", () => $("ov").classList.remove("on"));
+$("closeBtn").addEventListener("click", () => { $("ov").classList.remove("on"); closeAll(); });
 
 // tilt
 const stage = $("stage"); let tx = .5, ty = .5, cx = .5, cy = .5, last = 0;
@@ -316,6 +320,12 @@ $("shareBtn").addEventListener("click", async () => {
   };
 });
 $("cardClose").addEventListener("click", () => $("cardOv").classList.remove("on"));
+// pornire automată când e deschisă din pagina principală
+if (EMBED) {
+  const v = Q.get("view");
+  if (v) { const d = DROPS.find(x => x.id === v); d ? showDrop(d, false) : closeAll(); }
+  else if ($("openBtn").disabled) closeAll(); else $("openBtn").click();
+}
 window.makeCard = makeCard;
 </script>
 </body>

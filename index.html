@@ -229,6 +229,30 @@ main{position:relative;z-index:2;padding:18px 14px 0}
 .pv .im img.pb{position:absolute;left:5px;top:5px;width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 1px 3px #000)}
 .pv b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 11.5px/1.25 Inter;margin-top:5px}
 .pv small{font:500 10.5px Inter;color:#8a8d92}
+/* ---------- capsula de stickere (pe pagina principală) ---------- */
+.cg{grid-column:1/3;padding:16px 14px 14px;text-align:center}
+.cg:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(230,46,30,.28),transparent 55%);pointer-events:none}
+.cg .ck{position:relative;font:700 12px Rajdhani;letter-spacing:.22em;color:var(--molten)}
+.cg .cimg{position:relative;width:128px;margin:6px auto 2px;animation:cgfloat 4s ease-in-out infinite;filter:drop-shadow(0 16px 16px rgba(0,0,0,.6))}
+.cg .cimg img{width:100%;display:block}
+@keyframes cgfloat{50%{transform:translateY(-7px) rotate(-1.5deg)}}
+.cg h4{position:relative;font:700 22px/1.1 Rajdhani;margin-top:4px}
+.cg p{position:relative;font:500 12.5px Inter;color:#a7aab0;margin-top:3px}
+.cgbtn{position:relative;margin-top:12px;width:100%;font:700 16px Rajdhani;letter-spacing:.14em;padding:13px 0 12px;border-radius:12px;color:#fff;
+ background:linear-gradient(180deg,#d8352a,#9e1d15);box-shadow:0 0 0 1px rgba(255,120,90,.4),0 8px 24px -6px rgba(230,46,30,.7),inset 0 1px 0 rgba(255,255,255,.25);animation:breathe 2.6s ease-in-out infinite;--pc:#e62e1e}
+.cgbtn[disabled]{background:#1d1e22;box-shadow:inset 0 0 0 1px #2f3136;color:#9a9da3;cursor:default;animation:none}
+.cgodds{position:relative;display:flex;justify-content:center;gap:5px;margin-top:10px;flex-wrap:wrap}
+.cgodds span{font:600 10px 'JetBrains Mono';padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.05);border-bottom:2px solid var(--c);color:#cfd2d6}
+.cgcol{position:relative;margin-top:14px;text-align:left}
+.cgcol .ch{display:flex;justify-content:space-between;font:700 11px Rajdhani;letter-spacing:.2em;color:#9a9da3;margin-bottom:7px}
+.cgcol .ch b{font:700 11px 'JetBrains Mono';letter-spacing:0;color:#cfd2d6}
+.cgslots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cgslot{position:relative;aspect-ratio:1;border-radius:9px;background:#0f1013;border-bottom:3px solid var(--c);display:grid;place-items:center;overflow:hidden}
+.cgslot img{width:84%;transition:transform .3s}
+.cgslot.no{border-bottom-color:#2a2c31;cursor:default}.cgslot.no img{filter:brightness(0) opacity(.35)}
+.cgslot:not(.no):hover img{transform:scale(1.1) rotate(-4deg)}
+.cgslot .n{position:absolute;right:3px;top:2px;font:700 9.5px 'JetBrains Mono';background:rgba(0,0,0,.6);padding:1px 4px;border-radius:4px}
+#cgFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:60;background:transparent;display:none}
 .foot{text-align:center;font:500 12px Inter;color:#8a8d92;padding:22px 0 28px}
 .foot a{color:#bbb}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#fff;color:#000;font:700 14px Rajdhani;letter-spacing:.1em;padding:10px 16px;border-radius:99px;z-index:9;transition:.25s}
@@ -272,6 +296,13 @@ main{position:relative;z-index:2;padding:18px 14px 0}
   <a class="b small" style="--c:var(--kick)" href="https://kick.com/romanu" target="_blank" rel="noopener"><div class="k">KICK</div><h4>Live<br>pe Kick</h4><img src="/assets/kick.webp" alt=""></a>
   <a class="b small" style="--c:var(--ig)" href="https://www.instagram.com/romanuvere/" target="_blank" rel="noopener"><div class="k">INSTAGRAM</div><h4>@romanu<br>vere</h4><p>follow me</p><img src="/assets/instagram.webp" alt=""></a>
 
+  <section class="b cg" id="capsule"><div class="ck">MINI-JOC</div>
+   <div class="cimg"><img src="/assets/caps/capsule.webp" alt="ROMÂNU Sticker Capsule"></div>
+   <h4>ROMÂNU Sticker Capsule</h4><p>Deschide o capsulă la fiecare 5 minute. Colecționează-le pe toate.</p>
+   <button class="cgbtn" id="cgOpen">DESCHIDE CAPSULA</button>
+   <div class="cgodds" id="cgOdds"></div>
+   <div class="cgcol"><div class="ch"><span>COLECȚIA MEA</span><b id="cgCount">0/5</b></div><div class="cgslots" id="cgSlots"></div></div>
+  </section>
   <div class="b wide" id="discord" style="--c:var(--dc)"><img src="/assets/discord.webp" alt=""><div><h4>Discord RMN</h4><p>comunitatea RMN · 5v5 cu viewerii</p></div></div>
 
   <div class="b cfg"><div class="x3d" aria-hidden="true"><div class="halo"></div><div class="ring"></div><div class="ring b2"></div><div class="shadow"></div><div class="spin"><img src="/assets/xh1.webp" alt=""><img class="alt" src="/assets/xh2.webp" alt=""></div></div><div class="k">SETUP</div><h4>CS2 specs<br>&amp; config</h4>
@@ -501,6 +532,36 @@ document.addEventListener("click", e => {
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+})();
+
+// ================= CAPSULA (jocul rulează peste pagină, într-un overlay) =================
+(() => {
+  const D = [["paper","Standard","#4b69ff",55],["glitter","Glitter","#8847ff",24],["holo","Holo","#d32ce6",13],["foil","Foil","#eb4b4b",6],["gold","Gold","#e4ae39",2]];
+  const TEST = new URLSearchParams(location.search).has("test");
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  $("cgOdds").innerHTML = D.map(d => `<span style="--c:${d[2]}">${d[1]} ${d[3]}%</span>`).join("");
+  function render() {
+    const col = get("rmn_col", {});
+    $("cgSlots").innerHTML = D.map(d => `<button class="cgslot ${col[d[0]] ? "" : "no"}" style="--c:${d[2]}" data-id="${d[0]}" title="RMN | ${d[1]}"><img src="/assets/caps/${d[0]}.webp" alt="" loading="lazy">${col[d[0]] > 1 ? `<span class="n">×${col[d[0]]}</span>` : ""}</button>`).join("");
+    $("cgCount").textContent = `${D.filter(d => col[d[0]]).length}/${D.length}`;
+  }
+  function tickCd() {
+    const left = get("rmn_next", 0) - Date.now(), b = $("cgOpen");
+    if (left > 0 && !TEST) { b.disabled = true; const m = Math.floor(left / 60000), s = Math.ceil(left % 60000 / 1000) % 60; b.textContent = `URMĂTOAREA CAPSULĂ ÎN ${m}:${String(s).padStart(2, "0")}`; }
+    else { b.disabled = false; b.textContent = "DESCHIDE CAPSULA"; }
+  }
+  let fr;
+  function play(q) {
+    if (!fr) { fr = document.createElement("iframe"); fr.id = "cgFrame"; fr.title = "Capsula ROMÂNU"; fr.allow = "web-share; accelerometer; gyroscope"; document.body.appendChild(fr); }
+    fr.src = "/capsula?embed" + (TEST ? "&test" : "") + (q || ""); fr.style.display = "block"; document.documentElement.style.overflow = "hidden";
+  }
+  addEventListener("message", e => {
+    if (e.origin !== location.origin || e.data !== "cg-close" || !fr) return;
+    fr.style.display = "none"; fr.src = "about:blank"; document.documentElement.style.overflow = ""; render(); tickCd();
+  });
+  $("cgOpen").addEventListener("click", () => { if (!$("cgOpen").disabled) play(""); });
+  $("cgSlots").addEventListener("click", e => { const s = e.target.closest(".cgslot"); if (s && !s.classList.contains("no")) play("&view=" + s.dataset.id); });
+  render(); tickCd(); setInterval(tickCd, 1000);
 })();
 </script>
 </body>
