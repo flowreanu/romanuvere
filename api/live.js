@@ -92,18 +92,20 @@ async function tiktok() {
 
 
 // live-uri trecute: Kick VOD-uri + YouTube /streams
+const KICK_ID = 8921658;
 async function kickPast() {
-  const r = await get(`https://kick.com/api/v2/channels/${KICK}/videos`, { headers: { accept: "application/json" } });
+  // API-ul nou de pe web.kick.com dă id-ul corect pentru link (kick.com/romanu/videos/<id>)
+  const r = await get(`https://web.kick.com/api/v1/channels/${KICK_ID}/videos`, { headers: { accept: "application/json" } });
   if (!r.ok) return [];
-  const arr = await r.json();
-  return (Array.isArray(arr) ? arr : arr.data || []).slice(0, 8).map((v) => ({
+  const j = await r.json();
+  return (j.data || []).filter((v) => v.status === "public" && !v.is_live).slice(0, 8).map((v) => ({
     platform: "kick",
-    title: clean(v.session_title || v.title) || "Live pe Kick",
-    game: v.categories?.[0]?.name || null,
-    date: v.created_at || v.start_time || null,
-    views: v.views ?? v.video?.views ?? null,
-    thumb: v.video?.uuid ? `/api/thumb?v=${v.video.uuid}` : null,
-    url: v.video?.uuid ? `https://kick.com/${KICK}/videos/${v.video.uuid}` : `https://kick.com/${KICK}/videos`,
+    title: clean(v.title) || "Live pe Kick",
+    game: v.category?.name || null,
+    date: v.start_time || null,
+    views: v.viewer_count ?? null,
+    thumb: v.thumbnail?.src ? `/api/thumb?k=${v.id}` : null,
+    url: `https://kick.com/${KICK}/videos/${v.id}`,
   }));
 }
 async function ytPast() {
@@ -140,7 +142,6 @@ export default async function handler(req, res) {
   const U = { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 };
   const SH = { s: "second", m: "minute", min: "minute", h: "hour", d: "day", w: "week", mo: "month", y: "year" };
   for (const v of yp) { const m = (v.ago || "").match(/(\d+)\s*(seconds?|minutes?|hours?|days?|weeks?|months?|years?|mo|min|s|m|h|d|w|y)\b/); const k = m && m[2].replace(/s$/, ""); const u = m && (U[k] ? k : SH[m[2]]); v.date = m ? new Date(Date.now() - m[1] * U[u] * 1000).toISOString() : null; }
-  for (const v of kp) if (v.date) v.date = new Date(v.date.replace(" ", "T") + "Z").toISOString();
   // amestecăm Kick + YouTube după dată, dar păstrăm minim 2 din fiecare dacă există
   const all = [...yp, ...kp].filter((v) => v.date).sort((a, b) => new Date(b.date) - new Date(a.date));
   let past = all.slice(0, 8);
