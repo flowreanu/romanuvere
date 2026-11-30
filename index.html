@@ -169,7 +169,34 @@ main{position:relative;z-index:2;padding:18px 14px 0}
 .cfg h4{font:700 26px/1 Rajdhani;margin-top:6px}
 .chips{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:10px 0 12px}
 .chip{font:600 12.5px Inter;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
-.copy{width:200px;font:700 14px Rajdhani;letter-spacing:.12em;text-align:center;padding:10px 0 9px;border-radius:8px;color:#111;background:linear-gradient(#e9e9e9,#9a9a9a);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(0,0,0,.4)}
+/* buton „copiază crosshair": sticlă cu ramă neon albastru→portocaliu→roșu, ca ținta */
+@property --g{syntax:"<angle>";initial-value:0deg;inherits:false}
+.copy{position:relative;width:210px;display:flex;align-items:center;justify-content:center;gap:9px;font:700 14px Rajdhani;letter-spacing:.12em;padding:11px 0 10px;border-radius:10px;color:#eaf6ff;
+ background:linear-gradient(180deg,rgba(40,60,90,.35),rgba(10,12,18,.75));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .6s,color .4s;isolation:isolate;overflow:visible}
+.copy:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;
+ background:conic-gradient(from var(--g),#3fc3ff,#7a7dff,#ff4d1a,#e62e1e,#ff9a3c,#3fc3ff);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;transition:opacity .5s}
+.copy:after{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-2;background:conic-gradient(from var(--g),#3fc3ff,#ff4d1a,#e62e1e,#3fc3ff);filter:blur(14px);opacity:0;transition:opacity .6s}
+.copy .ic{position:relative;width:16px;height:16px;border:1.5px solid #6fd3ff;border-radius:50%;flex:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),border-color .4s;box-shadow:0 0 6px rgba(63,195,255,.6)}
+.copy .ic:before,.copy .ic:after{content:"";position:absolute;background:#ff5a2a;left:50%;top:50%;transform:translate(-50%,-50%)}
+.copy .ic:before{width:22px;height:1.5px;background:linear-gradient(90deg,#ff5a2a 0 30%,transparent 30% 70%,#ff5a2a 70%)}
+.copy .ic:after{width:1.5px;height:22px;background:linear-gradient(#ff5a2a 0 30%,transparent 30% 70%,#ff5a2a 70%)}
+.copy .ic i{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:#ff3b2b;box-shadow:0 0 6px #ff3b2b}
+.copy .t{background:linear-gradient(90deg,#eaf6ff,#eaf6ff);-webkit-background-clip:text;background-clip:text;transition:color .4s}
+.copy:hover,.copy:focus-visible{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.55);animation:gspin 2.6s linear infinite}
+.copy:hover:before{opacity:1}.copy:hover:after{opacity:.55}
+.copy:hover .ic{transform:rotate(90deg) scale(1.1);border-color:#ff7a3c}
+.copy:hover .t{color:transparent;background-image:linear-gradient(90deg,#8fe0ff,#ffb27a 50%,#ff5a3c);background-size:200% 100%;animation:tshift 2s linear infinite}
+@keyframes gspin{to{--g:360deg}}
+@keyframes tshift{to{background-position:-200% 0}}
+.copy:active{transform:translateY(0) scale(.97)}
+/* „lovitură" la click: inel care se extinde + flash */
+.copy.hit{animation:none}
+.copy.hit .t{color:#7dffb0;background:none}
+.copy.hit .ic{border-color:#7dffb0;transform:rotate(180deg) scale(1.2)}
+.copy .boom{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;border:2px solid #ff7a3c;pointer-events:none;animation:boom .7s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes boom{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(16);border-color:#3fc3ff}}
 .copy[disabled]{opacity:.55;cursor:default}
 .sec{font:700 13px Rajdhani;letter-spacing:.24em;color:#9a9da3;margin:20px 4px 10px}
 .pt{padding:12px;min-height:196px;text-align:center}
@@ -235,7 +262,7 @@ main{position:relative;z-index:2;padding:18px 14px 0}
 
   <div class="b cfg"><div class="x3d" aria-hidden="true"><div class="halo"></div><div class="ring"></div><div class="ring b2"></div><div class="shadow"></div><div class="spin"><img src="/assets/xh1.webp" alt=""><img class="alt" src="/assets/xh2.webp" alt=""></div></div><div class="k">SETUP · PRESET m0NESY</div><h4>CS2 specs<br>&amp; config</h4>
    <div class="chips"><span class="chip">1280×960 · 4:3 Stretched</span><span class="chip">400 DPI · 2.3 sens</span></div>
-   <button class="copy" id="copyXh" data-code="CSGO-AAtxe-zWUrD-YuE8z-VeEX8-uWXTB">COPIAZĂ CROSSHAIR</button></div>
+   <button class="copy" id="copyXh" data-code="CSGO-AAtxe-zWUrD-YuE8z-VeEX8-uWXTB"><span class="ic"><i></i></span><span class="t">COPIAZĂ CROSSHAIR</span></button></div>
  </div>
 
  <div class="sec">PARTENERI</div>
@@ -338,7 +365,14 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) load
 function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1400); }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-code]");
-  if (b && b.dataset.code) { navigator.clipboard.writeText(b.dataset.code).then(() => toast("COPIAT ✓")); }
+  if (b && b.dataset.code) {
+    navigator.clipboard.writeText(b.dataset.code).then(() => toast("COPIAT ✓")).catch(() => {});
+    if (b.id === "copyXh") {
+      const boom = document.createElement("span"); boom.className = "boom"; b.appendChild(boom); setTimeout(() => boom.remove(), 750);
+      const t = b.querySelector(".t"); b.classList.add("hit"); t.textContent = "COPIAT ✓";
+      clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("hit"); t.textContent = "COPIAZĂ CROSSHAIR"; }, 1600);
+    }
+  }
 });
 
 // ================= EFECTE =================
