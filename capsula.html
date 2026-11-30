@@ -306,7 +306,7 @@ async function makeCard(d) {
   x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(CX, CY + CH - 100, CW, 100);
   x.font = "600 28px 'JetBrains Mono', monospace"; x.fillStyle = "#8a8d93"; x.textAlign = "left"; x.fillText($("meta").textContent, CX + 44, CY + CH - 40);
   x.restore();
-  x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "700 44px 'JetBrains Mono', monospace"; x.fillText("romanu.livenow.page", W / 2, H - 38);
+  x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "700 44px 'JetBrains Mono', monospace"; x.fillText("romanu.pro", W / 2, H - 38);
   return new Promise(r => c.toBlob(r, "image/png"));
 }
 $("shareBtn").addEventListener("click", async () => {
@@ -315,7 +315,7 @@ $("shareBtn").addEventListener("click", async () => {
   const url = URL.createObjectURL(b), file = new File([b], `rmn-${d.id}.png`, { type: "image/png" });
   $("cardImg").src = url; $("cardOv").classList.add("on");
   $("cardShare").onclick = async () => {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `Am primit RMN | ${d.name} 🔥 deschide și tu o capsulă pe romanu.livenow.page` }); } catch {} }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `Am primit RMN | ${d.name} 🔥 deschide și tu o capsulă pe romanu.pro` }); } catch {} }
     else { const a = document.createElement("a"); a.href = url; a.download = file.name; a.click(); toast("IMAGINE SALVATĂ"); }
   };
 });
