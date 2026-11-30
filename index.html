@@ -59,6 +59,8 @@ main{position:relative;z-index:2;padding:18px 14px 0}
 @keyframes pulse{50%{opacity:.35}}
 .handle{white-space:nowrap;font:700 12px Rajdhani;letter-spacing:.06em;padding:7px 11px 6px;border-radius:99px;background:rgba(30,32,36,.8);border:1px solid var(--bd)}
 .icos{display:flex;gap:6px}
+@media (max-width:420px){.top{gap:4px}.handle{padding:7px 8px 6px;font-size:11px;letter-spacing:.02em}.pill{padding:7px 9px 6px;font-size:11px;gap:6px}.icos{gap:4px}.ico{width:29px;height:29px}.ico img{width:22px;height:22px}}
+@media (max-width:370px){.handle{display:none}}
 .ico{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(30,32,36,.85);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transition:transform .2s}
 .ico:active,.ico:hover{transform:scale(1.1)}
 .ico img{width:26px;height:26px;object-fit:contain}
