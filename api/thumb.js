@@ -15,6 +15,7 @@ export default async function handler(req, res) {
     res.status(200).send(Buffer.from(await img.arrayBuffer()));
   } catch {
     res.setHeader("Cache-Control", "public, s-maxage=600");
-    res.redirect(302, "/assets/thumb.webp");
+    // fallback: thumbnail-ul canalului (= ultimul live)
+    res.redirect(302, "https://web.kick.com/api/v1/channels/8921658/thumbnail.jpeg?height=720");
   }
 }
