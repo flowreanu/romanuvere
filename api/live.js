@@ -139,7 +139,7 @@ export default async function handler(req, res) {
   // ultimele live-uri: alternăm Kick și YouTube ca să apară ambele
   const U = { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 };
   const SH = { s: "second", m: "minute", min: "minute", h: "hour", d: "day", w: "week", mo: "month", y: "year" };
-  for (const v of yp) { const m = (v.ago || "").match(/(\d+)\s*(second|minute|hour|day|week|month|year|mo|min|s|m|h|d|w|y)\b/); const u = m && (U[m[2]] ? m[2] : SH[m[2]]); v.date = m ? new Date(Date.now() - m[1] * U[u] * 1000).toISOString() : null; }
+  for (const v of yp) { const m = (v.ago || "").match(/(\d+)\s*(seconds?|minutes?|hours?|days?|weeks?|months?|years?|mo|min|s|m|h|d|w|y)\b/); const k = m && m[2].replace(/s$/, ""); const u = m && (U[k] ? k : SH[m[2]]); v.date = m ? new Date(Date.now() - m[1] * U[u] * 1000).toISOString() : null; }
   for (const v of kp) if (v.date) v.date = new Date(v.date.replace(" ", "T") + "Z").toISOString();
   // amestecăm Kick + YouTube după dată, dar păstrăm minim 2 din fiecare dacă există
   const all = [...yp, ...kp].filter((v) => v.date).sort((a, b) => new Date(b.date) - new Date(a.date));
