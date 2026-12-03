@@ -44,15 +44,24 @@ async function youtube() {
   const r = await get(`https://www.youtube.com/@${YT_HANDLE}/live`, { headers: cookie });
   const h = await r.text();
   const channelId = YT_CHANNEL;
-  const vid = (h.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1];
-  const live = !!vid && /"isLiveNow":\s*true/.test(h);
-  const out = { live, url: `https://www.youtube.com/@${YT_HANDLE}`, channelId, title: null, game: null, viewers: null, thumb: null, videoId: null };
-  if (live) {
+  // YouTube schimbă des structura paginii → mai multe variante de detecție
+  const vpi = h.match(/"videoPrimaryInfoRenderer":\{"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"[\s\S]{0,600}?"videoViewCountRenderer":\{([\s\S]{0,400}?)\}\}/);
+  const live = /"isLiveNow":\s*true/.test(h) || !!(vpi && /"isLive":true/.test(vpi[2])) || /"liveIndicatorText":\{"simpleText"/.test(h);
+  let vid = (h.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1]
+    || (h.match(/"currentVideoEndpoint":\{[\s\S]{0,400}?"videoId":"([\w-]{11})"/) || [])[1]
+    || (h.match(/"videoDetails":\{"videoId":"([\w-]{11})"/) || [])[1];
+  if (!vid && vpi) { // entityKey = protobuf base64 care conține id-ul video
+    const ek = (vpi[2].match(/"entityKey":"([^"]+)"/) || [])[1];
+    if (ek) { try { const b = Buffer.from(ek, "base64"); if (b[0] === 0x12 && b[1] === 11) vid = b.slice(2, 13).toString(); } catch {} }
+  }
+  const out = { live: live && !!vid, url: `https://www.youtube.com/@${YT_HANDLE}`, channelId, title: null, game: null, viewers: null, thumb: null, videoId: null };
+  if (out.live) {
     out.videoId = vid;
     out.url = `https://www.youtube.com/watch?v=${vid}`;
     out.embed = `https://www.youtube.com/embed/${vid}?autoplay=1&mute=1`;
-    out.title = decode((h.match(/<meta name="title" content="([^"]*)"/) || h.match(/<meta property="og:title" content="([^"]*)"/) || [])[1]);
-    out.viewers = num((h.match(/"originalViewCount":"(\d+)"/) || [])[1]);
+    let t0 = null; try { t0 = vpi && JSON.parse('"' + vpi[1] + '"'); } catch { t0 = vpi && vpi[1]; }
+    out.title = clean(decode(t0 || (h.match(/<meta name="title" content="([^"]+)"/) || [])[1]));
+    out.viewers = num(((vpi && vpi[2]) || h).match(/"originalViewCount":"(\d+)"/)?.[1]);
     out.game = decode((h.match(/"richMetadataRenderer":\{"style":"RICH_METADATA_RENDERER_STYLE_BOX_ART".*?"title":\{"simpleText":"([^"]+)"/) || [])[1]) || null;
     out.thumb = `https://i.ytimg.com/vi/${vid}/maxresdefault_live.jpg`;
     out.startedAt = (h.match(/"startTimestamp":"([^"]+)"/) || [])[1] || null;
