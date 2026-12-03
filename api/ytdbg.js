@@ -10,7 +10,11 @@ export default async function handler(req, res) {
         canonical: (h.match(/<link rel="canonical"[^>]*>/) || [])[0],
         flags: [...new Set(h.match(/"(isLiveNow|isLive|isLiveContent|isUpcoming)":\s*\w+/g) || [])],
         title: (h.match(/<title>([^<]*)/) || [])[1],
-        badge: (h.match(/BADGE_STYLE_TYPE_LIVE_NOW/) || [])[0] || null };
+        badge: (h.match(/BADGE_STYLE_TYPE_LIVE_NOW/) || [])[0] || null,
+        ctx: (() => { const i = h.indexOf('"isLive":true'); return i < 0 ? null : h.slice(Math.max(0, i - 700), i + 300); })(),
+        vd: (() => { const i = h.indexOf('"videoDetails"'); return i < 0 ? null : h.slice(i, i + 900); })(),
+        vids: [...new Set(h.match(/"videoId":"[\w-]{11}"/g) || [])].slice(0, 5),
+        ogt: (h.match(/<meta (?:name|property)="(?:og:)?title" content="([^"]*)"/) || [])[1] || null };
     } catch (e) { out[k] = { err: String(e) }; }
   }
   res.setHeader("cache-control", "no-store");
