@@ -275,6 +275,65 @@ main{position:relative;z-index:2;padding:18px 14px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#fff;color:#000;font:700 14px Rajdhani;letter-spacing:.1em;padding:10px 16px;border-radius:99px;z-index:9;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .skel .screen{background:#1a1c20;animation:pulse 1.2s infinite}
+.gws{grid-column:1/3;display:flex;flex-direction:column;gap:10px}
+.gwh{display:flex;justify-content:space-between;align-items:center;padding:2px 4px}
+.gwh b{font:700 14px Rajdhani;letter-spacing:.2em;display:flex;align-items:center;gap:8px}
+.gwh b i{width:9px;height:9px;border-radius:50%;background:#ffcc3c;box-shadow:0 0 10px #ffcc3c}
+.gwh span{font:700 11px 'JetBrains Mono';color:#9a9da3}
+.gw{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--p) 60%,transparent);
+ background:radial-gradient(ellipse 70% 90% at 82% 40%,color-mix(in srgb,var(--p) 30%,transparent),transparent 70%),linear-gradient(160deg,#1a1b20,#111215);
+ box-shadow:0 0 34px -10px var(--p),inset 0 1px 0 rgba(255,255,255,.08)}
+.gw:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px);pointer-events:none}
+.gw .rib{position:absolute;top:14px;left:-34px;transform:rotate(-38deg);background:var(--p);color:#000;font:800 11px Inter;letter-spacing:.14em;padding:4px 40px}
+.gw .top{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 0 48px}
+.gw .ptn{display:flex;align-items:center;gap:7px;font:700 12px Rajdhani;letter-spacing:.16em;color:var(--p)}
+.gw .ptn img{width:26px;height:20px;object-fit:contain}
+.gw .ppl{font:700 11px 'JetBrains Mono';color:#cfd2d6;background:rgba(0,0,0,.4);padding:4px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.1)}
+.gw .body{display:flex;align-items:center;gap:6px;padding:4px 14px 0 16px}
+.gw .txt{flex:1;min-width:0;position:relative;z-index:2}
+.gw .lbl{font:700 11px Rajdhani;letter-spacing:.2em;color:#a7aab0;margin-top:6px;padding-left:22px}
+.gw h3{font:700 30px/0.95 Rajdhani;margin-top:3px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.gw h3 small{display:block;font:600 15px Rajdhani;letter-spacing:.06em;color:var(--rc,#eb4b4b);margin-top:4px}
+.gw .val{display:inline-block;margin-top:8px;font:700 12px 'JetBrains Mono';background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:4px 8px;border-radius:6px}
+.gw .prize{width:170px;flex:none;position:relative;margin-right:-26px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.7)) drop-shadow(0 0 20px color-mix(in srgb,var(--p) 50%,transparent));transform:rotate(-8deg)}
+.gw .cd{display:flex;gap:6px;padding:12px 14px 0}
+.gw .cd div{flex:1;text-align:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:6px 0 5px}
+.gw .cd b{display:block;font:700 22px/1 'JetBrains Mono'}
+.gw .cd small{font:700 9px Rajdhani;letter-spacing:.18em;color:#8a8d93}
+.gw .req{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 0}
+.gw .req span{font:600 11px Inter;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.gw .req span b{color:var(--p)}
+.gw .go{display:flex;gap:8px;padding:12px 14px 14px}
+.gw .go a{flex:1;text-align:center;font:700 16px Rajdhani;letter-spacing:.14em;padding:12px 0 11px;border-radius:11px;background:var(--p);color:#0b0b0b;box-shadow:0 0 22px -4px var(--p)}
+.gw .go a.s{flex:none;padding:12px 14px 11px;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:none;font-size:13px}
+/* compact */
+.gw.mini .rib{display:none}
+.gw.mini .row{display:flex;align-items:center;gap:12px;padding:12px 12px}
+.gw.mini .row img.pz{width:78px;flex:none;transform:rotate(-8deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+.gw.mini .row .t{flex:1;min-width:0}
+.gw.mini .row .ptn{font-size:10.5px}
+.gw.mini .row h4{font:700 19px/1 Rajdhani;margin-top:3px}
+.gw.mini .row h4 small{font:600 12px Rajdhani;color:var(--rc,#eb4b4b);letter-spacing:.04em}
+.gw.mini .row .m{font:700 10.5px 'JetBrains Mono';color:#a7aab0;margin-top:5px}
+.gw.mini .row .m b{color:#fff}
+.gw.mini .row a{flex:none;font:700 13px Rajdhani;letter-spacing:.12em;padding:10px 12px 9px;border-radius:10px;background:var(--p);color:#0b0b0b}
+.gw.ended{filter:saturate(.25) brightness(.8)}
+.gw .winner{font:700 11px 'JetBrains Mono';color:#ffd36b}
+
+.gws[hidden]{display:none}
+.gw .prize{object-fit:contain;max-height:150px}
+.gw .more{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 14px 0}
+.gw .more div{display:flex;align-items:center;gap:8px;min-width:0;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--rc,#e4ae39);border-radius:10px;padding:5px 8px}
+.gw .more img{width:52px;height:38px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.gw .more p{min-width:0;font:600 11px/1.15 Inter;color:#cfd2d6;overflow:hidden}
+.gw .more p b{display:block;font:700 13px/1.05 Rajdhani;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gw .more p i{font-style:normal;font:700 10px 'JetBrains Mono';color:#9a9da3}
+.gw .req span[data-code]{cursor:copy}
+.gw .req span[data-code]:hover{border-color:var(--p)}
+.gw .end{padding:12px 14px 0;font:700 15px Rajdhani;letter-spacing:.14em;color:#ffd36b}
+.gw.mini .row h4{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gw.mini .row img.pz{height:58px;object-fit:contain}
+.gw .top .ptn.np{padding-left:0}
 </style>
 </head>
 <body>
@@ -285,10 +344,10 @@ main{position:relative;z-index:2;padding:18px 14px 0}
   <a class="pill off" id="pill" href="#live"><i></i><span id="pillTxt">SE VERIFICĂ…</span></a>
   <div class="handle">@ROMANU</div>
   <div class="icos">
-   <a class="ico" href="https://www.instagram.com/romanuvere/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/assets/instagram.webp" alt=""></a>
-   <a class="ico" href="https://www.youtube.com/@Romanu" target="_blank" rel="noopener" aria-label="YouTube"><img src="/assets/youtube.webp" alt=""></a>
-   <a class="ico" href="https://discord.gg/sF3gSkR8qr" target="_blank" rel="noopener" aria-label="Discord"><img src="/assets/discord.webp" alt=""></a>
-   <a class="ico" href="https://www.tiktok.com/@romanuvere" target="_blank" rel="noopener" aria-label="TikTok"><img src="/assets/tiktok.webp" alt=""></a>
+   <a class="ico" data-l="instagram" href="https://www.instagram.com/romanuvere/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/assets/instagram.webp" alt=""></a>
+   <a class="ico" data-l="youtube" href="https://www.youtube.com/@Romanu" target="_blank" rel="noopener" aria-label="YouTube"><img src="/assets/youtube.webp" alt=""></a>
+   <a class="ico" data-l="discord" href="https://discord.gg/sF3gSkR8qr" target="_blank" rel="noopener" aria-label="Discord"><img src="/assets/discord.webp" alt=""></a>
+   <a class="ico" data-l="tiktok" href="https://www.tiktok.com/@romanuvere" target="_blank" rel="noopener" aria-label="TikTok"><img src="/assets/tiktok.webp" alt=""></a>
   </div>
  </div>
 
@@ -296,6 +355,7 @@ main{position:relative;z-index:2;padding:18px 14px 0}
  <div class="mq" aria-label="CS2 LIVE · CO-STREAMS · PARTENERIATE"><div class="sp"></div><div class="band"><div class="track"><span>★ CS2 LIVE<i>●</i>CO-STREAMS<i>●</i>PARTENERIATE<i>●</i>YOUTUBE<i>●</i>KICK<i>●</i>TIKTOK</span><span>★ CS2 LIVE<i>●</i>CO-STREAMS<i>●</i>PARTENERIATE<i>●</i>YOUTUBE<i>●</i>KICK<i>●</i>TIKTOK</span></div></div><div class="dr" style="left:7%;height:18px"></div><div class="dr" style="left:61%;height:12px"></div><div class="dr" style="left:93%;height:24px"></div></div>
 
  <div class="bento">
+  <section class="gws" id="gws" hidden></section>
   <section class="b ml skel" id="live">
    <div class="mlh off" id="mlh"><b><i></i><span id="mlTitle">SE VERIFICĂ LIVE-UL…</span></b><span id="mlTotal"></span></div>
    <div class="tabs" id="tabs"></div>
@@ -309,9 +369,9 @@ main{position:relative;z-index:2;padding:18px 14px 0}
   </section>
 
   <a class="b small" style="--c:var(--yt)" id="ytTile" href="https://www.youtube.com/@Romanu/streams" target="_blank" rel="noopener"><div class="k">YOUTUBE</div><h4>Past<br>livestreams</h4><p id="ytLatest">&nbsp;</p><img src="/assets/youtube.webp" alt=""></a>
-  <a class="b small" style="--c:var(--ttc)" href="https://www.tiktok.com/@romanuvere" target="_blank" rel="noopener"><div class="k">TIKTOK</div><h4 id="ttF">&nbsp;</h4><p>followeri</p><img src="/assets/tiktok.webp" alt=""></a>
-  <a class="b small" style="--c:var(--kick)" href="https://kick.com/romanu" target="_blank" rel="noopener"><div class="k">KICK</div><h4>Live<br>pe Kick</h4><img src="/assets/kick.webp" alt=""></a>
-  <a class="b small" style="--c:var(--ig)" href="https://www.instagram.com/romanuvere/" target="_blank" rel="noopener"><div class="k">INSTAGRAM</div><h4>@romanu<br>vere</h4><p>follow me</p><img src="/assets/instagram.webp" alt=""></a>
+  <a class="b small" style="--c:var(--ttc)" data-l="tiktok" href="https://www.tiktok.com/@romanuvere" target="_blank" rel="noopener"><div class="k">TIKTOK</div><h4 id="ttF">&nbsp;</h4><p>followeri</p><img src="/assets/tiktok.webp" alt=""></a>
+  <a class="b small" style="--c:var(--kick)" data-l="kick" href="https://kick.com/romanu" target="_blank" rel="noopener"><div class="k">KICK</div><h4>Live<br>pe Kick</h4><img src="/assets/kick.webp" alt=""></a>
+  <a class="b small" style="--c:var(--ig)" data-l="instagram" href="https://www.instagram.com/romanuvere/" target="_blank" rel="noopener"><div class="k">INSTAGRAM</div><h4>@romanu<br>vere</h4><p>follow me</p><img src="/assets/instagram.webp" alt=""></a>
 
   <section class="b cg" id="capsule"><div class="ck">MINI-JOC</div>
    <div class="cimg"><img src="/assets/caps/capsule.webp" alt="ROMÂNU Sticker Capsule"></div>
@@ -320,17 +380,17 @@ main{position:relative;z-index:2;padding:18px 14px 0}
    <div class="cgodds" id="cgOdds"></div>
    <div class="cgcol"><div class="ch"><span>COLECȚIA MEA</span><b id="cgCount">0/5</b></div><div class="cgslots" id="cgSlots"></div></div>
   </section>
-  <a class="b wide" id="discord" style="--c:var(--dc)" href="https://discord.gg/sF3gSkR8qr" target="_blank" rel="noopener"><img src="/assets/discord.webp" alt=""><div><h4>Discord RMN</h4><p>comunitatea RMN · 5v5 cu viewerii</p></div><span class="btn">ALĂTURĂ-TE</span></a>
+  <a class="b wide" id="discord" style="--c:var(--dc)" data-l="discord" href="https://discord.gg/sF3gSkR8qr" target="_blank" rel="noopener"><img src="/assets/discord.webp" alt=""><div><h4>Discord RMN</h4><p>comunitatea RMN · 5v5 cu viewerii</p></div><span class="btn">ALĂTURĂ-TE</span></a>
 
   <div class="b cfg"><div class="x3d" aria-hidden="true"><div class="halo"></div><div class="ring"></div><div class="ring b2"></div><div class="shadow"></div><div class="spin"><img src="/assets/xh1.webp" alt=""><img class="alt" src="/assets/xh2.webp" alt=""></div></div><div class="k">SETUP</div><h4>CS2 specs<br>&amp; config</h4>
-   <div class="chips"><span class="chip">1280×960 · 4:3 Stretched</span><span class="chip">800 DPI · 1.0 sens · 2000 Hz</span></div>
-   <button class="copy" id="copyXh" data-code="CSD4zt9VOYQR7mEVUdeAStFibd4sXB3YHyZkRzrb3RMpie"><span class="ic"><i></i></span><span class="t">COPIAZĂ CROSSHAIR</span></button><a class="more" href="https://settings.gg/user/138313415/cs2" target="_blank" rel="noopener">VEZI MAI MULT ↗</a></div>
+   <div class="chips"><span class="chip" id="chRes">1280×960 · 4:3 Stretched</span><span class="chip" id="chMouse">800 DPI · 1.0 sens · 2000 Hz</span></div>
+   <button class="copy" id="copyXh" data-code="CSD4zt9VOYQR7mEVUdeAStFibd4sXB3YHyZkRzrb3RMpie"><span class="ic"><i></i></span><span class="t">COPIAZĂ CROSSHAIR</span></button><a class="more" data-l="settings" href="https://settings.gg/user/138313415/cs2" target="_blank" rel="noopener">VEZI MAI MULT ↗</a></div>
  </div>
 
  <div class="sec">PARTENERI</div>
  <div class="bento">
-  <a class="b pt" style="--c:var(--molten)" href="https://hellcase.com/?promocode=romanu" target="_blank" rel="noopener sponsored"><img src="/assets/hellcase.webp" alt="Hellcase"><h5>HELLCASE</h5><p>partener oficial</p><button class="c pcode" data-code="ROMANU" title="Copiază codul">COD: ROMANU ⧉</button><span class="pv-link">VEZI OFERTA ↗</span></a>
-  <a class="b pt" style="--c:var(--kick)" href="https://upgrader.pro/ro?link=romanu" target="_blank" rel="noopener sponsored"><img src="/assets/upgrader.webp" alt="Upgrader.pro"><h5>UPGRADER.PRO</h5><p>partener oficial</p><div class="c">VEZI OFERTA ↗</div></a>
+  <a class="b pt" style="--c:var(--molten)" data-l="hellcase" href="https://hellcase.com/?promocode=romanu" target="_blank" rel="noopener sponsored"><img src="/assets/hellcase.webp" alt="Hellcase"><h5>HELLCASE</h5><p>partener oficial</p><button class="c pcode" id="hcCode" data-code="ROMANU" title="Copiază codul">COD: ROMANU ⧉</button><span class="pv-link">VEZI OFERTA ↗</span></a>
+  <a class="b pt" style="--c:var(--kick)" data-l="upgrader" href="https://upgrader.pro/ro?link=romanu" target="_blank" rel="noopener sponsored"><img src="/assets/upgrader.webp" alt="Upgrader.pro"><h5>UPGRADER.PRO</h5><p>partener oficial</p><div class="c">VEZI OFERTA ↗</div></a>
  </div>
   <div class="bento" style="margin-top:10px"><section class="b biz" style="--c:var(--molten)">
    <div class="bk">BUSINESS</div><h4>Colaborări &amp; sponsorizări</h4><p>Pentru parteneriate, campanii sau co-streams:</p>
@@ -588,12 +648,84 @@ document.addEventListener("click", e => {
 })();
 
 // ================= BUSINESS (adresa se asamblează aici, ca să n-o găsească boții de spam) =================
-(() => {
-  const m = ["roma4pk", "gmail.com"].join("@"), href = "mailto:" + m + "?subject=" + encodeURIComponent("Colaborare – Romanu");
+let bizMail = ["roma4pk", "gmail.com"].join("@");
+function setMail(m){
+  bizMail = m; const href = "mailto:" + m + "?subject=" + encodeURIComponent("Colaborare – Romanu");
   $("bizMail").textContent = m; $("footMail").textContent = m;
   $("bizSend").href = href; $("footMail").href = href;
-  $("bizCopy").addEventListener("click", () => navigator.clipboard.writeText(m).then(() => toast("EMAIL COPIAT ✓")).catch(() => {}));
-})();
+}
+setMail(bizMail);
+$("bizCopy").addEventListener("click", () => navigator.clipboard.writeText(bizMail).then(() => toast("EMAIL COPIAT ✓")).catch(() => {}));
+
+// ================= GIVEAWAY-URI + LINK-URI (din /admin) =================
+const PART = {
+  hellcase: { name: "HELLCASE", c: "#ff6a2b", logo: "/assets/hellcase.webp" },
+  upgrader: { name: "UPGRADER.PRO", c: "#3ef06b", logo: "/assets/upgrader.webp" }
+};
+const RAR = { gold:"#e4ae39", covert:"#eb4b4b", classified:"#d32ce6", restricted:"#8847ff", milspec:"#4b69ff", industrial:"#5e98d9", consumer:"#b0c3d9", contraband:"#e4ae39" };
+const WEAR = { FN:"Factory New", MW:"Minimal Wear", FT:"Field-Tested", WW:"Well-Worn", BS:"Battle-Scarred" };
+const pad = n => String(n).padStart(2, "0");
+const money = (v, c) => v === "" || v == null ? "" : (isNaN(+v) ? v : (+v).toLocaleString("ro-RO", { minimumFractionDigits: +v % 1 ? 2 : 0, maximumFractionDigits: 2 })) + " " + (c || "$");
+function left(ms){ const s = Math.max(0, Math.floor(ms/1000)); return { d: Math.floor(s/86400), h: Math.floor(s%86400/3600), m: Math.floor(s%3600/60), s: s%60 }; }
+function shortLeft(ms){ const t = left(ms); return t.d ? t.d + "z " + t.h + "h" : t.h ? t.h + "h " + t.m + "m" : t.m + "m " + t.s + "s"; }
+function pmeta(g){ return PART[g.partner] || { name: (g.partnerName || "GIVEAWAY").toUpperCase(), c: g.color || "#ff3b3b", logo: null }; }
+function sub(p){ return [p.skin, WEAR[p.wear] || p.wear].filter(Boolean).join(" · "); }
+
+function renderGW(list){
+  const now = Date.now(), box = $("gws");
+  const gws = (list || []).filter(g => g.active !== false && g.prizes && g.prizes.length).filter(g => {
+    const e = Date.parse(g.endsAt); return isNaN(e) || e > now - 48*3600e3;   // încheiate: mai stau 48h cu câștigătorul
+  });
+  if (!gws.length) { box.hidden = true; box.innerHTML = ""; return; }
+  const running = gws.filter(g => !(Date.parse(g.endsAt) <= now)).length;
+  let h = `<div class="gwh"><b><i></i>GIVEAWAY-URI ACTIVE</b><span>${running} ${running === 1 ? "ACTIV" : "ACTIVE"}</span></div>`;
+  const anyBig = gws.some(g => g.big);
+  gws.forEach((g, i) => {
+    const isBig = anyBig ? !!g.big : i === 0;
+    const P0 = pmeta(g), p = g.prizes[0], rc = RAR[p.rarity] || "#eb4b4b", ended = Date.parse(g.endsAt) <= now;
+    const logo = P0.logo ? `<img src="${P0.logo}" alt="">` : "";
+    const ppl = g.participants ? `👥 ${esc(g.participants)} participanți` : "";
+    const go = esc(g.url || "#");
+    if (isBig) {
+      const tot = g.prizes.length > 1 ? (g.total ? "Total " + money(g.total, g.currency) : "") : money(p.value || g.total, g.currency);
+      h += `<div class="gw${ended ? " ended" : ""}" style="--p:${P0.c};--rc:${rc}"><div class="rib">GIVEAWAY</div>
+<div class="top"><div class="ptn">${logo}${esc(P0.name)}</div>${ppl ? `<div class="ppl">${ppl}</div>` : ""}</div>
+<div class="body"><div class="txt"><div class="lbl">${g.prizes.length > 1 ? "PREMIUL CEL MARE · " + g.prizes.length + " PREMII" : "PREMIU"}</div><h3>${esc(p.name)}<small>${esc(sub(p))}</small></h3>${tot ? `<div class="val">${esc(tot)}</div>` : ""}</div>${p.img ? `<img class="prize" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer">` : ""}</div>
+${g.prizes.length > 1 ? `<div class="more">${g.prizes.slice(1).map(q => `<div style="--rc:${RAR[q.rarity] || "#eb4b4b"}">${q.img ? `<img src="${esc(q.img)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ""}<p><b>${esc(q.name)}</b>${esc(q.skin || "")} ${q.value ? `<i>${esc(money(q.value, g.currency))}</i>` : ""}</p></div>`).join("")}</div>` : ""}
+${ended ? `<div class="end">ÎNCHEIAT${g.winner ? " · 🏆 " + esc(g.winner) : ""}</div>` : `<div class="cd" data-end="${esc(g.endsAt)}"><div><b>--</b><small>ZILE</small></div><div><b>--</b><small>ORE</small></div><div><b>--</b><small>MIN</small></div><div><b>--</b><small>SEC</small></div></div>`}
+${g.reqs && g.reqs.length ? `<div class="req">${g.reqs.map(q => `<span${q.copy ? ` data-code="${esc(q.copy)}" title="Copiază"` : ""}>✓ ${esc(q.text)} <b>${esc(q.hl)}</b>${q.copy ? " ⧉" : ""}</span>`).join("")}</div>` : ""}
+<div class="go"><a href="${go}" target="_blank" rel="noopener sponsored">${ended ? "VEZI REZULTATUL" : "PARTICIPĂ"}</a>${g.rulesUrl ? `<a class="s" href="${esc(g.rulesUrl)}" target="_blank" rel="noopener">REGULAMENT</a>` : ""}</div></div>`;
+    } else {
+      const extra = g.prizes.length > 1 ? ` <small>+${g.prizes.length - 1} premii</small>` : p.skin ? ` <small>${esc(p.skin)}</small>` : "";
+      h += `<div class="gw mini${ended ? " ended" : ""}" style="--p:${P0.c};--rc:${rc}"><div class="row">${p.img ? `<img class="pz" src="${esc(p.img)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ""}<div class="t"><div class="ptn">${P0.logo ? `<img src="${P0.logo}" alt="" style="width:20px;height:15px">` : ""}${esc(P0.name)}</div><h4>${esc(p.name)}${extra}</h4><div class="m">${ended ? "<b>ÎNCHEIAT</b>" + (g.winner ? " · 🏆 " + esc(g.winner) : "") : `⏱ <b data-end="${esc(g.endsAt)}">se încheie în …</b>`}${g.participants ? " · 👥 " + esc(g.participants) : ""}</div></div><a href="${go}" target="_blank" rel="noopener sponsored">${ended ? "VEZI" : "INTRĂ"}</a></div></div>`;
+    }
+  });
+  box.innerHTML = h; box.hidden = false; tickGW();
+}
+function tickGW(){
+  const now = Date.now();
+  document.querySelectorAll("#gws .cd[data-end]").forEach(el => {
+    const e = Date.parse(el.dataset.end); if (isNaN(e)) { el.remove(); return; }
+    const t = left(e - now), b = el.querySelectorAll("b");
+    b[0].textContent = pad(t.d); b[1].textContent = pad(t.h); b[2].textContent = pad(t.m); b[3].textContent = pad(t.s);
+  });
+  document.querySelectorAll("#gws b[data-end]").forEach(el => { const e = Date.parse(el.dataset.end); el.textContent = isNaN(e) ? "în desfășurare" : "se încheie în " + shortLeft(e - now); });
+}
+setInterval(tickGW, 1000);
+
+function applyLinks(L){
+  if (!L) return;
+  document.querySelectorAll("[data-l]").forEach(a => { if (L[a.dataset.l]) a.href = L[a.dataset.l]; });
+  if (L.youtube) P.youtube.home = L.youtube;
+  if (L.kick) P.kick.home = L.kick;
+  if (L.tiktok) P.tiktok.home = L.tiktok.replace(/\/?$/, "/live").replace(/\/live\/live$/, "/live");
+  if (L.crosshair) $("copyXh").dataset.code = L.crosshair;
+  if (L.res) $("chRes").textContent = L.res;
+  if (L.mouse) $("chMouse").textContent = L.mouse;
+  if (L.hellcaseCode) { $("hcCode").dataset.code = L.hellcaseCode; $("hcCode").textContent = "COD: " + L.hellcaseCode + " ⧉"; }
+  if (L.email && L.email.includes("@")) setMail(L.email);
+}
+fetch("/api/config").then(r => r.json()).then(c => { applyLinks(c.links); renderGW(c.giveaways); }).catch(() => {});
 </script>
 </body>
 </html>

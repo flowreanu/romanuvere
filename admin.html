@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · ROMANU</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#ff2b2b;--molten:#ff6a2b;--bg:#0b0b0d;--card:#151619;--line:rgba(255,255,255,.09);--mut:#9a9da3}
+body{background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(255,43,43,.18),transparent 70%),var(--bg);color:#f1f1f3;font:500 14px Inter,system-ui,sans-serif;min-height:100vh;padding-bottom:110px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.hd h1{font:700 26px Rajdhani;letter-spacing:.12em}
+.hd h1 span{color:var(--red)}
+.hd a{font:700 12px 'JetBrains Mono';color:var(--mut);text-decoration:none;border:1px solid var(--line);padding:7px 10px;border-radius:9px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;font:700 14px Rajdhani;letter-spacing:.16em;padding:11px 0 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.tabs button.on{color:#fff;border-color:var(--red);box-shadow:0 0 20px -8px var(--red);background:linear-gradient(180deg,rgba(255,43,43,.14),var(--card))}
+.card{background:linear-gradient(160deg,#1a1b20,#121316);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.card.gwc{border-left:4px solid var(--p,#ff2b2b)}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 12px;cursor:pointer}
+.ch img.lg{width:30px;height:24px;object-fit:contain}
+.ch .tt{flex:1;min-width:0}
+.ch .tt b{display:block;font:700 17px Rajdhani;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .tt small{font:600 11px 'JetBrains Mono';color:var(--mut)}
+.st{font:700 10px 'JetBrains Mono';padding:3px 7px;border-radius:99px;border:1px solid}
+.st.on{color:#53fc18;border-color:rgba(83,252,24,.4)}.st.off{color:var(--mut);border-color:var(--line)}.st.end{color:#ffd36b;border-color:rgba(255,211,107,.4)}
+.ib{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center;font-size:14px;flex:none}
+.ib:hover{border-color:rgba(255,255,255,.3)}
+.ib.del:hover{border-color:var(--red);background:rgba(255,43,43,.15)}
+.cb{padding:4px 14px 16px;display:none}
+.card.open .cb{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:5px;font:700 11px Rajdhani;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+input,select{width:100%;background:#0d0e10;border:1px solid var(--line);border-radius:10px;color:#fff;font:500 14px Inter;padding:10px 11px;outline:none}
+input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,43,43,.15)}
+.sub{font:700 13px Rajdhani;letter-spacing:.18em;color:#fff;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.sub:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.prz{display:grid;grid-template-columns:74px 1fr;gap:10px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.prz .pv{width:74px;height:74px;border-radius:10px;background:#0d0e10 center/contain no-repeat;border:1px dashed rgba(255,255,255,.15);display:grid;place-items:center;font-size:11px;color:var(--mut);text-align:center}
+.prz .g4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.prz .g4 input,.prz .g4 select{padding:8px 9px;font-size:13px}
+.prz .acts{display:flex;gap:6px;grid-column:1/-1;align-items:center}
+.prz .acts input{flex:1;padding:8px 9px;font-size:12px}
+.up{font:700 11px Rajdhani;letter-spacing:.12em;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid var(--line);white-space:nowrap}
+.rq{display:grid;grid-template-columns:1fr 1fr 1fr 32px;gap:6px;margin-bottom:6px}
+.rq input{padding:8px 9px;font-size:13px}
+.add{width:100%;padding:10px;border-radius:10px;border:1px dashed rgba(255,255,255,.18);color:var(--mut);font:700 12px Rajdhani;letter-spacing:.14em}
+.add:hover{color:#fff;border-color:var(--red)}
+.newgw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.newgw button{padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 13px Rajdhani;letter-spacing:.1em;display:flex;flex-direction:column;align-items:center;gap:6px}
+.newgw button img{height:26px}
+.newgw button:hover{border-color:var(--c);box-shadow:0 0 18px -8px var(--c)}
+.tog{display:flex;align-items:center;gap:10px;font:600 13px Inter;cursor:pointer;user-select:none}
+.tog input{display:none}
+.tog i{width:42px;height:24px;border-radius:99px;background:#2a2b30;position:relative;transition:.2s;flex:none}
+.tog i:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tog input:checked+i{background:#53fc18}
+.tog input:checked+i:after{left:21px}
+.hint{font:500 12px Inter;color:var(--mut);margin-top:4px;line-height:1.4}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#0b0b0d 70%,transparent);z-index:9}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .msg{flex:1;font:600 12px 'JetBrains Mono';color:var(--mut)}
+.bar .msg.dirty{color:#ffd36b}
+.save{font:700 16px Rajdhani;letter-spacing:.16em;padding:13px 26px 12px;border-radius:12px;background:var(--red);color:#fff;box-shadow:0 0 24px -6px var(--red)}
+.save:disabled{opacity:.45;box-shadow:none;cursor:default}
+.login{max-width:360px;margin:16vh auto 0;padding:24px;text-align:center}
+.login img{width:200px;margin-bottom:18px}
+.login input{text-align:center;font-size:16px;margin-bottom:10px}
+.login button{width:100%}
+.err{color:#ff6b6b;font:600 13px Inter;min-height:20px;margin-top:8px}
+.empty{text-align:center;color:var(--mut);padding:26px;border:1px dashed var(--line);border-radius:14px;margin-bottom:12px}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);background:#1d1e22;border:1px solid var(--line);padding:10px 16px;border-radius:11px;font:700 13px Inter;transition:.3s;z-index:20}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.rq{grid-template-columns:1fr 1fr 32px}.rq input:nth-child(3){grid-column:1/3}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+
+<div class="login" id="login">
+  <img src="/assets/logo.webp" alt="ROMANU">
+  <input type="password" id="pw" placeholder="Parola de admin" autocomplete="current-password">
+  <button class="save" id="go">INTRĂ</button>
+  <div class="err" id="err"></div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div class="hd"><h1><span>●</span> ADMIN ROMANU</h1><a href="/" target="_blank">VEZI SITE ↗</a></div>
+  <div class="tabs"><button class="on" data-t="gw">GIVEAWAY-URI</button><button data-t="ln">LINK-URI</button></div>
+
+  <div id="t-gw">
+    <div class="newgw">
+      <button style="--c:#ff6a2b" data-new="hellcase"><img src="/assets/hellcase.webp" alt="">+ HELLCASE</button>
+      <button style="--c:#3ef06b" data-new="upgrader"><img src="/assets/upgrader.webp" alt="">+ UPGRADER</button>
+      <button style="--c:#ff2b2b" data-new="other"><span style="font-size:22px;line-height:26px">🎁</span>+ ALT PARTENER</button>
+    </div>
+    <div id="gwList"></div>
+    <p class="hint">Bifează „Afișează mare” la giveaway-urile care vrei să apară ca un card mare (poți bifa unul, mai multe sau pe toate); restul apar ca rânduri compacte. Dacă nu bifezi niciunul, primul din listă e cel mare. Ordinea de pe site e cea de aici: o schimbi cu ↑ ↓. Giveaway-urile încheiate mai stau 48h pe site (cu câștigătorul, dacă îl completezi), apoi dispar singure.</p>
+  </div>
+
+  <div id="t-ln" hidden>
+    <div class="card open"><div class="cb" style="padding-top:16px"><div class="grid" id="lnForm"></div></div></div>
+  </div>
+</div>
+
+<div class="bar" id="bar" hidden><div class="in"><div class="msg" id="msg">Totul e salvat.</div><button class="save" id="save" disabled>SALVEAZĂ</button></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let PASS = sessionStorage.getItem("rmn_admin") || "", C = null, dirty = false;
+const open = new Set();
+
+const PART = { hellcase:{name:"Hellcase",c:"#ff6a2b",logo:"/assets/hellcase.webp"}, upgrader:{name:"Upgrader.pro",c:"#3ef06b",logo:"/assets/upgrader.webp"}, other:{name:"Alt partener",c:"#ff2b2b",logo:""} };
+const WEARS = [["","—"],["FN","Factory New"],["MW","Minimal Wear"],["FT","Field-Tested"],["WW","Well-Worn"],["BS","Battle-Scarred"]];
+const RARS = [["gold","★ Cuțit / Mănuși (auriu)"],["covert","Covert (roșu)"],["classified","Classified (roz)"],["restricted","Restricted (mov)"],["milspec","Mil-Spec (albastru)"],["industrial","Industrial (bleu)"],["consumer","Consumer (gri)"]];
+const LINKS = [
+  ["youtube","YouTube","url"],["kick","Kick","url"],["tiktok","TikTok","url"],["instagram","Instagram","url"],["discord","Discord (invite)","url"],
+  ["hellcase","Hellcase (link partener)","url"],["hellcaseCode","Hellcase (cod promo)","text"],["upgrader","Upgrader.pro (link partener)","url"],
+  ["crosshair","Cod crosshair CS2","text"],["settings","Link settings.gg","url"],["res","Rezoluție (chip)","text"],["mouse","Mouse (chip)","text"],["email","Email business","text"]
+];
+
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1800); }
+function setDirty(v = true){ dirty = v; $("save").disabled = !v; $("msg").textContent = v ? "● Modificări nesalvate" : "Totul e salvat."; $("msg").classList.toggle("dirty", v); }
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+async function api(body){
+  const r = await fetch("/api/config", { method:"POST", headers:{ "content-type":"application/json", "x-admin-pass":PASS }, body:JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || "Eroare " + r.status), { status:r.status });
+  return j;
+}
+
+async function login(){
+  $("err").textContent = ""; $("go").disabled = true;
+  try {
+    const j = await api({ action:"login" });
+    sessionStorage.setItem("rmn_admin", PASS);
+    C = j.config; C.giveaways = C.giveaways || []; C.links = C.links || {};
+    $("login").hidden = true; $("app").hidden = false; $("bar").hidden = false;
+    if (C.giveaways[0]) open.add(C.giveaways[0].id);
+    draw(); drawLinks();
+  } catch (e) {
+    sessionStorage.removeItem("rmn_admin"); PASS = "";
+    $("err").textContent = e.status === 401 ? "Parolă greșită." : e.message;
+  } finally { $("go").disabled = false; }
+}
+$("go").onclick = () => { PASS = $("pw").value; login(); };
+$("pw").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
+if (PASS) login();
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  $("t-gw").hidden = b.dataset.t !== "gw"; $("t-ln").hidden = b.dataset.t !== "ln";
+});
+
+// ---- dată locală <-> ISO
+const toLocal = iso => { if (!iso) return ""; const d = new Date(iso); if (isNaN(d)) return ""; const p = n => String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+const fromLocal = v => v ? new Date(v).toISOString() : "";
+
+function status(g){
+  if (g.active === false) return ["off","ASCUNS"];
+  const e = Date.parse(g.endsAt);
+  if (!isNaN(e) && e < Date.now()) return ["end","ÎNCHEIAT"];
+  return ["on","ACTIV"];
+}
+function opts(list, v){ return list.map(([k,l]) => `<option value="${k}"${k === v ? " selected" : ""}>${esc(l)}</option>`).join(""); }
+
+function draw(){
+  const L = $("gwList");
+  if (!C.giveaways.length) { L.innerHTML = `<div class="empty">Niciun giveaway. Secțiunea nu apare pe site până adaugi unul.</div>`; return; }
+  L.innerHTML = C.giveaways.map((g, i) => {
+    const P = PART[g.partner] || PART.other, [sc, st] = status(g), col = g.partner === "other" ? (g.color || P.c) : P.c;
+    const end = g.endsAt ? new Date(g.endsAt).toLocaleString("ro-RO", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) : "fără dată";
+    return `<div class="card gwc${open.has(g.id) ? " open" : ""}" style="--p:${col}" data-i="${i}">
+<div class="ch" data-act="toggle">${P.logo ? `<img class="lg" src="${P.logo}" alt="">` : `<span style="font-size:20px">🎁</span>`}
+ <div class="tt"><b>${esc(g.prizes[0]?.name || g.title || "Giveaway nou")}${g.prizes.length > 1 ? ` <span style="color:var(--mut)">+${g.prizes.length-1}</span>` : ""}</b><small>${(C.giveaways.some(x => x.big) ? g.big : i === 0) ? "MARE · " : "COMPACT · "}${esc(g.partner === "other" ? (g.partnerName || "Alt partener") : P.name)} · se încheie ${esc(end)}</small></div>
+ <span class="st ${sc}">${st}</span>
+ <button class="ib" data-act="up" title="Mută sus">↑</button><button class="ib" data-act="down" title="Mută jos">↓</button>
+ <button class="ib" data-act="dup" title="Duplică">⧉</button><button class="ib del" data-act="del" title="Șterge">🗑</button></div>
+<div class="cb">
+ <div class="grid">
+  <label class="tog"><input type="checkbox" data-k="active"${g.active !== false ? " checked" : ""}><i></i>Vizibil pe site</label>
+  <label class="tog"><input type="checkbox" data-k="big"${g.big ? " checked" : ""}><i></i>Afișează mare</label>
+  <label class="f">Partener<select data-k="partner">${opts([["hellcase","Hellcase"],["upgrader","Upgrader.pro"],["other","Alt partener"]], g.partner)}</select></label>
+  <label class="f">Titlu (intern)<input data-k="title" value="${esc(g.title)}" placeholder="ex. Giveaway #81580"></label>
+  ${g.partner === "other" ? `<label class="f">Nume partener<input data-k="partnerName" value="${esc(g.partnerName)}" placeholder="ex. CSGORoll"></label><label class="f">Culoare<input type="color" data-k="color" value="${esc(g.color || "#ff2b2b")}" style="height:42px;padding:4px"></label>` : ""}
+  <label class="f full">Link participare<input data-k="url" value="${esc(g.url)}" placeholder="https://hellcase.com/giveaways/…"></label>
+  <label class="f">Se încheie la<input type="datetime-local" data-k="endsAt" value="${toLocal(g.endsAt)}"></label>
+  <label class="f">Participanți (opțional)<input data-k="participants" value="${esc(g.participants)}" placeholder="ex. 1.284"></label>
+  <label class="f">Valoare totală<input data-k="total" value="${esc(g.total)}" placeholder="ex. 497.09"></label>
+  <label class="f">Monedă<select data-k="currency">${opts([["$","$"],["€","€"],["RON","RON"]], g.currency || "$")}</select></label>
+  <label class="f">Link regulament (opțional)<input data-k="rulesUrl" value="${esc(g.rulesUrl)}" placeholder="https://…"></label>
+  <label class="f">Câștigător (după final)<input data-k="winner" value="${esc(g.winner)}" placeholder="nume / Steam"></label>
+ </div>
+ <div class="sub">PREMII</div>
+ ${g.prizes.map((p, j) => `<div class="prz" data-j="${j}">
+  <div class="pv" style="${p.img ? `background-image:url('${esc(p.img)}')` : ""}">${p.img ? "" : "fără<br>imagine"}</div>
+  <div class="g4">
+   <input data-p="name" value="${esc(p.name)}" placeholder="Armă (ex. ★ Huntsman Knife)">
+   <input data-p="skin" value="${esc(p.skin)}" placeholder="Skin (ex. Slaughter)">
+   <select data-p="wear">${opts(WEARS, p.wear)}</select>
+   <select data-p="rarity">${opts(RARS, p.rarity || "covert")}</select>
+   <input data-p="value" value="${esc(p.value)}" placeholder="Valoare (ex. 277.71)">
+   <div style="display:flex;gap:6px"><button class="ib" data-act="pup" title="Sus">↑</button><button class="ib del" data-act="pdel" title="Șterge premiul">✕</button></div>
+  </div>
+  <div class="acts"><input data-p="img" value="${esc(p.img)}" placeholder="Link imagine (sau încarcă →)"><label class="up">ÎNCARCĂ<input type="file" accept="image/*" data-act="file" hidden></label></div>
+ </div>`).join("")}
+ <button class="add" data-act="padd">+ ADAUGĂ PREMIU</button>
+ <div class="sub">CONDIȚII</div>
+ <p class="hint" style="margin:-2px 0 8px">Text normal · Text evidențiat · Ce se copiază la click (opțional, ex. un cod)</p>
+ ${g.reqs.map((q, j) => `<div class="rq" data-j="${j}"><input data-q="text" value="${esc(q.text)}" placeholder="ex. Cod"><input data-q="hl" value="${esc(q.hl)}" placeholder="ex. ROMANU"><input data-q="copy" value="${esc(q.copy)}" placeholder="copiază (opțional)"><button class="ib del" data-act="qdel">✕</button></div>`).join("")}
+ <button class="add" data-act="qadd">+ ADAUGĂ CONDIȚIE</button>
+</div></div>`;
+  }).join("");
+}
+
+function blank(partner){
+  const end = new Date(Date.now() + 7*864e5); end.setHours(21, 0, 0, 0);
+  const id = Math.random().toString(36).slice(2, 10);
+  const reqs = partner === "hellcase" ? [{ text:"Cod", hl:C.links.hellcaseCode || "ROMANU", copy:C.links.hellcaseCode || "ROMANU" }] : [];
+  return { id, active:true, big:false, partner, partnerName:"", color:"", title:"", url:"", rulesUrl:"", endsAt:end.toISOString(), participants:"", total:"", currency:"$", winner:"", prizes:[{ name:"", skin:"", wear:"FT", rarity:"covert", value:"", img:"" }], reqs };
+}
+document.querySelectorAll("[data-new]").forEach(b => b.onclick = () => {
+  const g = blank(b.dataset.new); C.giveaways.push(g); open.add(g.id); setDirty(); draw();
+  document.querySelector(`.card[data-i="${C.giveaways.length-1}"]`)?.scrollIntoView({ behavior:"smooth", block:"start" });
+});
+
+$("gwList").addEventListener("click", e => {
+  const a = e.target.closest("[data-act]"); if (!a || a.dataset.act === "file") return;
+  const card = a.closest(".card"), i = +card.dataset.i, g = C.giveaways[i], act = a.dataset.act;
+  if (act === "toggle") { if (e.target.closest(".ib")) return; open.has(g.id) ? open.delete(g.id) : open.add(g.id); card.classList.toggle("open"); return; }
+  e.stopPropagation();
+  const j = +(a.closest("[data-j]")?.dataset.j);
+  if (act === "up" && i > 0) [C.giveaways[i-1], C.giveaways[i]] = [C.giveaways[i], C.giveaways[i-1]];
+  else if (act === "down" && i < C.giveaways.length - 1) [C.giveaways[i+1], C.giveaways[i]] = [C.giveaways[i], C.giveaways[i+1]];
+  else if (act === "dup") { const c = JSON.parse(JSON.stringify(g)); c.id = Math.random().toString(36).slice(2, 10); C.giveaways.splice(i+1, 0, c); open.add(c.id); }
+  else if (act === "del") { if (!confirm("Ștergi giveaway-ul „" + (g.prizes[0]?.name || g.title || "nou") + "”?")) return; C.giveaways.splice(i, 1); }
+  else if (act === "padd") g.prizes.push({ name:"", skin:"", wear:"FT", rarity:"covert", value:"", img:"" });
+  else if (act === "pdel") { if (g.prizes.length < 2) return toast("Trebuie cel puțin un premiu"); g.prizes.splice(j, 1); }
+  else if (act === "pup" && j > 0) [g.prizes[j-1], g.prizes[j]] = [g.prizes[j], g.prizes[j-1]];
+  else if (act === "qadd") g.reqs.push({ text:"", hl:"", copy:"" });
+  else if (act === "qdel") g.reqs.splice(j, 1);
+  else return;
+  setDirty(); draw();
+});
+
+$("gwList").addEventListener("input", e => {
+  const el = e.target, card = el.closest(".card"); if (!card) return;
+  const g = C.giveaways[+card.dataset.i], j = +(el.closest("[data-j]")?.dataset.j);
+  if (el.dataset.k) {
+    const k = el.dataset.k;
+    g[k] = el.type === "checkbox" ? el.checked : k === "endsAt" ? fromLocal(el.value) : el.value;
+    if (k === "partner" || k === "active" || k === "big") draw();
+  } else if (el.dataset.p) {
+    g.prizes[j][el.dataset.p] = el.value;
+    if (el.dataset.p === "img") { const pv = el.closest(".prz").querySelector(".pv"); pv.style.backgroundImage = el.value ? `url('${el.value}')` : ""; pv.innerHTML = el.value ? "" : "fără<br>imagine"; }
+  } else if (el.dataset.q) g.reqs[j][el.dataset.q] = el.value;
+  else return;
+  setDirty();
+});
+$("gwList").addEventListener("change", e => { if (e.target.dataset.act === "file") upload(e.target); else if (e.target.dataset.k === "endsAt" || e.target.dataset.k === "color") draw(); });
+
+async function upload(inp){
+  const f = inp.files[0]; if (!f) return;
+  const prz = inp.closest(".prz"), card = inp.closest(".card"), g = C.giveaways[+card.dataset.i], j = +prz.dataset.j;
+  const lbl = inp.closest(".up"); lbl.firstChild.textContent = "…";
+  try {
+    const bmp = await createImageBitmap(f), k = Math.min(1, 640 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(r => cv.toBlob(r, "image/webp", 0.88));
+    const r = await fetch("/api/upload", { method:"POST", headers:{ "content-type":"image/webp", "x-admin-pass":PASS }, body:blob });
+    const jx = await r.json(); if (!r.ok) throw new Error(jx.error || "upload eșuat");
+    g.prizes[j].img = jx.url; setDirty(); draw(); toast("Imagine încărcată ✓");
+  } catch (e) { toast("Eroare: " + e.message); lbl.firstChild.textContent = "ÎNCARCĂ"; }
+}
+
+function drawLinks(){
+  $("lnForm").innerHTML = LINKS.map(([k, l, t]) => `<label class="f${["crosshair","email"].includes(k) ? " full" : ""}">${esc(l)}<input data-l="${k}" value="${esc(C.links[k])}" ${t === "url" ? 'inputmode="url"' : ""}></label>`).join("");
+}
+$("lnForm").addEventListener("input", e => { if (e.target.dataset.l) { C.links[e.target.dataset.l] = e.target.value.trim(); setDirty(); } });
+
+$("save").onclick = async () => {
+  for (const g of C.giveaways) {
+    if (g.active !== false && !g.url) { open.add(g.id); draw(); return toast("Lipsește linkul de participare"); }
+    if (!g.prizes[0]?.name) { open.add(g.id); draw(); return toast("Completează numele premiului"); }
+  }
+  $("save").disabled = true; $("msg").textContent = "Se salvează…";
+  try {
+    const j = await api({ action:"save", config:C });
+    C = j.config; setDirty(false); draw(); drawLinks();
+    $("msg").textContent = "Salvat ✓ · apare pe site în ~1 minut"; toast("SALVAT ✓");
+  } catch (e) { setDirty(true); toast(e.status === 401 ? "Sesiune expirată, reintră" : "Eroare: " + e.message); if (e.status === 401) { sessionStorage.removeItem("rmn_admin"); location.reload(); } }
+};
+</script>
+</body>
+</html>
